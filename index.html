@@ -6,8 +6,8 @@
   <title>The Little Monster in the Room</title>
   <style>
     :root {
-      --wall-top: #e8d5c4;
-      --wall-bot: #d4b8a5;
+      --wall-top: #c8ddf0;
+      --wall-bot: #b5d0e8;
       --floor: #c4a484;
       --floor-board: #b8956f;
       --soft: #f7ebe3;
@@ -77,6 +77,22 @@
       filter: saturate(var(--sat, 1)) brightness(var(--bright, 1)) contrast(var(--contrast, 1)) hue-rotate(var(--hue, 0deg));
     }
 
+    /* Photo-panel clone of the room — size is set in JS to match the live room */
+    .room-shot {
+      position: absolute;
+      top: 0;
+      left: 0;
+      margin: 0;
+      border-radius: 12px;
+      overflow: hidden;
+      pointer-events: none;
+      transform-origin: top left;
+      box-shadow: none;
+      background:
+        linear-gradient(180deg, var(--wall-top) 0%, var(--wall-bot) 58%, var(--floor) 58%, var(--floor-board) 100%);
+      filter: saturate(var(--sat, 1)) brightness(var(--bright, 1)) contrast(var(--contrast, 1)) hue-rotate(var(--hue, 0deg));
+    }
+
     #atmosphere {
       position: absolute;
       inset: 0;
@@ -118,7 +134,13 @@
       animation: driftDust 18s linear infinite;
     }
 
-    #room.has-memory #dust { opacity: 0.35; }
+    #room.star-twinkle::after {
+      animation: starTwinkle 1.1s ease-in-out 2;
+    }
+    @keyframes starTwinkle {
+      0%, 100% { opacity: 0.72; filter: brightness(1); }
+      50% { opacity: 1; filter: brightness(1.35); }
+    }
 
     @keyframes driftDust {
       from { background-position: 10% 20%, 60% 40%, 30% 70%; }
@@ -127,8 +149,8 @@
 
     /* Journey atmospheres */
     #room.atm-soft {
-      --wall-top: #f0d8cc;
-      --wall-bot: #e0bba8;
+      --wall-top: #d4e4f4;
+      --wall-bot: #c0d6ec;
       --floor: #d0aa88;
       --floor-board: #c09874;
       --sky-top: #c5dff0;
@@ -139,8 +161,8 @@
     }
 
     #room.atm-ordered {
-      --wall-top: #e4d8ce;
-      --wall-bot: #d0c0b2;
+      --wall-top: #c0d2e4;
+      --wall-bot: #aec4d8;
       --floor: #bda48c;
       --floor-board: #a89078;
       --sky-top: #aec4d4;
@@ -151,8 +173,8 @@
     }
 
     #room.atm-wonder {
-      --wall-top: #e6d0c8;
-      --wall-bot: #d4b4ac;
+      --wall-top: #cdd4f0;
+      --wall-bot: #b8c4e4;
       --floor: #c4a090;
       --floor-board: #b08c78;
       --sky-top: #c8b8d8;
@@ -163,8 +185,8 @@
     }
 
     #room.atm-tender {
-      --wall-top: #f2d4c4;
-      --wall-bot: #e0b49c;
+      --wall-top: #d0e0f2;
+      --wall-bot: #bccfe8;
       --floor: #d0a080;
       --floor-board: #bc8c6c;
       --sky-top: #b0c8e0;
@@ -191,6 +213,44 @@
           rgba(90, 60, 40, 0.07) 46px 48px
         );
       pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Pastel-blue wall star field (wall only, behind furniture) */
+    #room::after,
+    .room-shot::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 58%;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.72;
+      background-image:
+        radial-gradient(1.6px 1.6px at 8% 12%, rgba(255,255,255,0.95), transparent),
+        radial-gradient(1.2px 1.2px at 18% 38%, rgba(255,248,230,0.8), transparent),
+        radial-gradient(1.8px 1.8px at 26% 16%, rgba(255,255,255,0.9), transparent),
+        radial-gradient(1.1px 1.1px at 34% 48%, rgba(230,240,255,0.75), transparent),
+        radial-gradient(1.5px 1.5px at 42% 22%, rgba(255,255,255,0.88), transparent),
+        radial-gradient(1.3px 1.3px at 52% 40%, rgba(255,248,230,0.7), transparent),
+        radial-gradient(2px 2px at 61% 14%, rgba(255,255,255,0.95), transparent),
+        radial-gradient(1.2px 1.2px at 70% 32%, rgba(230,240,255,0.8), transparent),
+        radial-gradient(1.6px 1.6px at 78% 20%, rgba(255,255,255,0.9), transparent),
+        radial-gradient(1.1px 1.1px at 86% 44%, rgba(255,248,230,0.7), transparent),
+        radial-gradient(1.4px 1.4px at 94% 18%, rgba(255,255,255,0.85), transparent),
+        radial-gradient(1.2px 1.2px at 12% 58%, rgba(230,240,255,0.65), transparent),
+        radial-gradient(1.5px 1.5px at 48% 62%, rgba(255,255,255,0.75), transparent),
+        radial-gradient(1.3px 1.3px at 88% 58%, rgba(255,248,230,0.7), transparent),
+        radial-gradient(1px 1px at 22% 72%, rgba(255,255,255,0.55), transparent),
+        radial-gradient(1px 1px at 66% 70%, rgba(230,240,255,0.5), transparent),
+        /* tiny 4-point sparkles */
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='140' viewBox='0 0 180 140'%3E%3Cg fill='%23ffffff' fill-opacity='0.55'%3E%3Cpath d='M30 22l1.2 3.6L35 27l-3.8 1.2L30 32l-1.2-3.8L25 27l3.8-1.2z'/%3E%3Cpath d='M95 48l1.4 4.2L101 54l-4.6 1.4L95 60l-1.4-4.6L89 54l4.6-1.4z'/%3E%3Cpath d='M150 28l1 3L154 32l-3 1L150 36l-1-3L146 32l3-1z'/%3E%3Cpath d='M60 70l1.1 3.2L64.5 74l-3.4 1.1L60 78.5l-1.1-3.4L55.5 74l3.4-1.1z'/%3E%3Cpath d='M125 78l0.9 2.6L129 82l-3.1 0.9L125 86l-0.9-3.1L121 82l3.1-0.9z'/%3E%3Cpath d='M168 55l1.2 3.5L173 60l-3.8 1.2L168 65l-1.2-3.8L163 60l3.8-1.2z'/%3E%3Cpath d='M15 90l0.8 2.4L18.5 94l-2.7 0.8L15 97.5l-0.8-2.7L11.5 94l2.7-0.8z'/%3E%3Cpath d='M108 18l0.7 2.1L111 21l-2.3 0.7L108 24l-0.7-2.3L105 21l2.3-0.7z'/%3E%3C/g%3E%3C/svg%3E");
+      background-size:
+        auto, auto, auto, auto, auto, auto, auto, auto, auto, auto, auto, auto, auto, auto, auto, auto,
+        180px 140px;
+      background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, repeat;
     }
 
     .window {
@@ -421,13 +481,24 @@
     .obj:active, .obj.dragging { cursor: grabbing; transform: scale(1.12); z-index: 20; }
     .obj.hint-shimmer { animation: shimmer 1.4s ease-in-out infinite; }
     .obj.gifted { filter: drop-shadow(0 0 8px rgba(255, 200, 150, 0.7)); }
+    .obj.reward-item {
+      filter: drop-shadow(0 4px 6px var(--shadow)) drop-shadow(0 0 10px rgba(255, 210, 140, 0.45));
+    }
+    .obj.reward-item.reward-new {
+      animation: decorArrive 0.85s ease-out;
+    }
+    @keyframes decorArrive {
+      0% { opacity: 0; transform: scale(0.2) translateY(12px); }
+      60% { opacity: 1; transform: scale(1.18) translateY(-4px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .journal-entry .tag.secret { color: #8a6a40; }
 
     @keyframes shimmer {
       0%, 100% { filter: drop-shadow(0 4px 6px var(--shadow)); }
       50% { filter: drop-shadow(0 0 12px rgba(255, 220, 160, 0.95)) brightness(1.15); }
-    }
-
-    #monster {
+    }#monster, .monster{
       position: absolute;
       width: 72px;
       height: 78px;
@@ -436,9 +507,8 @@
       touch-action: none;
       transform-origin: center bottom;
       will-change: left, top, transform;
-    }
-
-    #monster:active, #monster.dragging { cursor: grabbing; z-index: 25; }
+      pointer-events: auto;
+    }#monster *, .monster *{ pointer-events: none; }#monster:active, .monster:active, #monster.dragging, .monster.dragging{ cursor: grabbing; z-index: 25; }
 
     .mood-aura {
       position: absolute;
@@ -517,89 +587,64 @@
     .cookie-chip.c2 { right: 9px; top: 12px; width: 8px; height: 5px; transform: rotate(24deg); }
     .cookie-chip.c3 { left: 8px; bottom: 12px; width: 6px; height: 7px; transform: rotate(12deg); }
     .cookie-chip.c4 { right: 12px; bottom: 10px; transform: rotate(-30deg); }
-    .cookie-chip.c5 { left: 24px; top: 4px; width: 5px; height: 5px; transform: rotate(8deg); }
-
-    /* Mood looks on the cookie monster */
-    #monster.idle .mood-aura, .portrait-monster.idle .mood-aura {
+    .cookie-chip.c5 { left: 24px; top: 4px; width: 5px; height: 5px; transform: rotate(8deg); }/* Mood looks on the cookie monster */
+    #monster.idle .mood-aura, .portrait-monster.idle .mood-aura{
       background: radial-gradient(circle, rgba(230, 190, 120, 0.4), transparent 70%);
       box-shadow: 0 0 18px rgba(210, 160, 90, 0.25);
-    }
-    #monster.happy .mood-aura, .portrait-monster.happy .mood-aura {
+    }#monster.happy .mood-aura, .monster.happy .mood-aura, .portrait-monster.happy .mood-aura{
       background: radial-gradient(circle, rgba(255, 200, 120, 0.55), transparent 68%);
       box-shadow: 0 0 28px rgba(255, 180, 90, 0.55);
       transform: translate(-50%, -50%) scale(1.12);
-    }
-    #monster.happy .plush-body, .portrait-monster.happy .plush-body {
+    }#monster.happy .plush-body, .monster.happy .plush-body, .portrait-monster.happy .plush-body{
       background: radial-gradient(circle at 32% 28%, #ffe2b0, #f0c078 48%, #dca050 78%, #c88840);
       box-shadow:
         0 0 18px rgba(255, 190, 100, 0.55),
         inset 0 -8px 14px rgba(120, 70, 30, 0.16),
         inset 0 6px 10px rgba(255, 245, 220, 0.4);
-    }
-    #monster.happy .mood-chip, .portrait-monster.happy .mood-chip { background: #ffe6b8; }
-
-    #monster.curious .mood-aura, .portrait-monster.curious .mood-aura {
+    }#monster.happy .mood-chip, .monster.happy .mood-chip, .portrait-monster.happy .mood-chip{ background: #ffe6b8; }#monster.curious .mood-aura, .monster.curious .mood-aura, .portrait-monster.curious .mood-aura{
       background: radial-gradient(circle, rgba(180, 160, 255, 0.5), transparent 68%);
       box-shadow: 0 0 24px rgba(160, 140, 255, 0.45);
-    }
-    #monster.curious .plush-body, .portrait-monster.curious .plush-body {
+    }#monster.curious .plush-body, .monster.curious .plush-body, .portrait-monster.curious .plush-body{
       background: radial-gradient(circle at 32% 28%, #f0d8b8, #d8b888 48%, #c09868 78%, #a87848);
       box-shadow:
         0 0 16px rgba(160, 140, 255, 0.35),
         inset 0 -8px 14px rgba(90, 60, 40, 0.18),
         inset 0 6px 10px rgba(255, 245, 220, 0.3);
-    }
-    #monster.curious .mood-chip, .portrait-monster.curious .mood-chip { background: #e0d4ff; }
-
-    #monster.shy .mood-aura, .portrait-monster.shy .mood-aura {
+    }#monster.curious .mood-chip, .monster.curious .mood-chip, .portrait-monster.curious .mood-chip{ background: #e0d4ff; }#monster.shy .mood-aura, .monster.shy .mood-aura, .portrait-monster.shy .mood-aura{
       background: radial-gradient(circle, rgba(160, 180, 200, 0.45), transparent 70%);
       box-shadow: 0 0 20px rgba(120, 140, 170, 0.35);
       opacity: 0.55;
       transform: translate(-50%, -50%) scale(0.88);
-    }
-    #monster.shy .plush-body, .portrait-monster.shy .plush-body {
+    }#monster.shy .plush-body, .monster.shy .plush-body, .portrait-monster.shy .plush-body{
       background: radial-gradient(circle at 32% 28%, #e8d0b0, #d0b088 48%, #b89068 78%, #9a7850);
       filter: brightness(0.94) saturate(0.9);
-    }
-    #monster.shy .mood-chip, .portrait-monster.shy .mood-chip { background: #d0dae4; color: #4a5560; }
-
-    #monster.resistant .mood-aura, .portrait-monster.resistant .mood-aura {
+    }#monster.shy .mood-chip, .monster.shy .mood-chip, .portrait-monster.shy .mood-chip{ background: #d0dae4; color: #4a5560; }#monster.resistant .mood-aura, .monster.resistant .mood-aura, .portrait-monster.resistant .mood-aura{
       background: radial-gradient(circle, rgba(255, 120, 110, 0.5), transparent 68%);
       box-shadow: 0 0 26px rgba(255, 90, 80, 0.5);
       animation: auraPulse 0.45s ease-in-out infinite;
-    }
-    #monster.resistant .plush-body, .portrait-monster.resistant .plush-body {
+    }#monster.resistant .plush-body, .monster.resistant .plush-body, .portrait-monster.resistant .plush-body{
       background: radial-gradient(circle at 32% 28%, #ecc0a0, #d49870 48%, #c07850 78%, #a86040);
       box-shadow:
         0 0 18px rgba(255, 100, 90, 0.4),
         inset 0 -8px 14px rgba(120, 50, 30, 0.2),
         inset 0 6px 10px rgba(255, 230, 200, 0.25);
-    }
-    #monster.resistant .mood-chip, .portrait-monster.resistant .mood-chip { background: #ffc8c0; color: #6a3030; }
-
-    #monster.sleepy .mood-aura, .portrait-monster.sleepy .mood-aura {
+    }#monster.resistant .mood-chip, .monster.resistant .mood-chip, .portrait-monster.resistant .mood-chip{ background: #ffc8c0; color: #6a3030; }#monster.sleepy .mood-aura, .monster.sleepy .mood-aura, .portrait-monster.sleepy .mood-aura{
       background: radial-gradient(circle, rgba(180, 160, 220, 0.35), transparent 70%);
       box-shadow: 0 0 16px rgba(140, 120, 180, 0.3);
       opacity: 0.5;
-    }
-    #monster.sleepy .plush-body, .portrait-monster.sleepy .plush-body {
+    }#monster.sleepy .plush-body, .monster.sleepy .plush-body, .portrait-monster.sleepy .plush-body{
       background: radial-gradient(circle at 32% 28%, #e0c8b0, #c8a888 48%, #b09070 78%, #987858);
       filter: brightness(0.92);
-    }
-    #monster.sleepy .mood-chip, .portrait-monster.sleepy .mood-chip { background: #d8d0e8; }
-
-    #monster.exploring .mood-aura, .portrait-monster.exploring .mood-aura {
+    }#monster.sleepy .mood-chip, .monster.sleepy .mood-chip, .portrait-monster.sleepy .mood-chip{ background: #d8d0e8; }#monster.exploring .mood-aura, .monster.exploring .mood-aura, .portrait-monster.exploring .mood-aura{
       background: radial-gradient(circle, rgba(120, 220, 200, 0.5), transparent 68%);
       box-shadow: 0 0 22px rgba(80, 200, 180, 0.45);
-    }
-    #monster.exploring .plush-body, .portrait-monster.exploring .plush-body {
+    }#monster.exploring .plush-body, .monster.exploring .plush-body, .portrait-monster.exploring .plush-body{
       background: radial-gradient(circle at 32% 28%, #f2d8a8, #e0b870 48%, #c99850 78%, #b08040);
       box-shadow:
         0 0 16px rgba(80, 210, 180, 0.35),
         inset 0 -8px 14px rgba(120, 70, 30, 0.16),
         inset 0 6px 10px rgba(255, 245, 220, 0.35);
-    }
-    #monster.exploring .mood-chip, .portrait-monster.exploring .mood-chip { background: #c8f5ea; }
+    }#monster.exploring .mood-chip, .monster.exploring .mood-chip, .portrait-monster.exploring .mood-chip{ background: #c8f5ea; }
 
     @keyframes auraPulse {
       0%, 100% { transform: translate(-50%, -50%) scale(1); }
@@ -664,35 +709,20 @@
       transform: translateX(-50%);
       transition: top 0.25s ease, width 0.25s ease, height 0.25s ease;
       z-index: 2;
-    }
-
-    #monster.idle .plush, .portrait-monster.idle .plush { animation: breathe 2.8s ease-in-out infinite; }
-    #monster.happy .plush, .portrait-monster.happy .plush { animation: bounce 0.55s ease-in-out infinite; }
-    #monster.happy .plush-blush, .portrait-monster.happy .plush-blush { opacity: 1; }
-    #monster.happy .plush-mouth, .portrait-monster.happy .plush-mouth {
+    }#monster.idle .plush, .monster.idle .plush, .portrait-monster.idle .plush{ animation: breathe 2.8s ease-in-out infinite; }#monster.happy .plush, .monster.happy .plush, .portrait-monster.happy .plush{ animation: bounce 0.55s ease-in-out infinite; }#monster.happy .plush-blush, .monster.happy .plush-blush, .portrait-monster.happy .plush-blush{ opacity: 1; }#monster.happy .plush-mouth, .monster.happy .plush-mouth, .portrait-monster.happy .plush-mouth{
       width: 16px;
       height: 8px;
       border-bottom-width: 2.5px;
       top: 34px;
-    }
-    #monster.happy .plush-eye.l::after, .portrait-monster.happy .plush-eye.l::after { top: 3px; left: 5px; }
-    #monster.happy .plush-eye.r::after, .portrait-monster.happy .plush-eye.r::after { top: 3px; left: 3px; }
-
-    #monster.curious .plush, .portrait-monster.curious .plush { animation: breathe 2.2s ease-in-out infinite; }
-    #monster.curious .plush-eye, .portrait-monster.curious .plush-eye {
+    }#monster.happy .plush-eye.l::after, .monster.happy .plush-eye.l::after, .portrait-monster.happy .plush-eye.l::after{ top: 3px; left: 5px; }#monster.happy .plush-eye.r::after, .monster.happy .plush-eye.r::after, .portrait-monster.happy .plush-eye.r::after{ top: 3px; left: 3px; }#monster.curious .plush, .monster.curious .plush, .portrait-monster.curious .plush{ animation: breathe 2.2s ease-in-out infinite; }#monster.curious .plush-eye, .monster.curious .plush-eye, .portrait-monster.curious .plush-eye{
       width: 18px;
       height: 18px;
       top: 9px;
-    }
-    #monster.curious .plush-eye.l, .portrait-monster.curious .plush-eye.l { left: 8px; transform: none; }
-    #monster.curious .plush-eye.r, .portrait-monster.curious .plush-eye.r { right: 8px; transform: none; }
-    #monster.curious .plush-eye.l::after, .portrait-monster.curious .plush-eye.l::after {
+    }#monster.curious .plush-eye.l, .monster.curious .plush-eye.l, .portrait-monster.curious .plush-eye.l{ left: 8px; transform: none; }#monster.curious .plush-eye.r, .monster.curious .plush-eye.r, .portrait-monster.curious .plush-eye.r{ right: 8px; transform: none; }#monster.curious .plush-eye.l::after, .monster.curious .plush-eye.l::after, .portrait-monster.curious .plush-eye.l::after{
       width: 10px; height: 10px; top: 2px; left: 6px;
-    }
-    #monster.curious .plush-eye.r::after, .portrait-monster.curious .plush-eye.r::after {
+    }#monster.curious .plush-eye.r::after, .monster.curious .plush-eye.r::after, .portrait-monster.curious .plush-eye.r::after{
       width: 10px; height: 10px; top: 3px; left: 1px;
-    }
-    #monster.curious .plush-mouth, .portrait-monster.curious .plush-mouth {
+    }#monster.curious .plush-mouth, .monster.curious .plush-mouth, .portrait-monster.curious .plush-mouth{
       width: 9px;
       height: 9px;
       border: 2.5px solid #3d2a18;
@@ -702,21 +732,14 @@
       border-bottom: none;
       top: 36px;
       transform: translateX(-50%) rotate(45deg);
-    }
-
-    #monster.shy .plush, .portrait-monster.shy .plush { animation: shySway 1.6s ease-in-out infinite; }
-    #monster.shy .plush-eye, .portrait-monster.shy .plush-eye {
+    }#monster.shy .plush, .monster.shy .plush, .portrait-monster.shy .plush{ animation: shySway 1.6s ease-in-out infinite; }#monster.shy .plush-eye, .monster.shy .plush-eye, .portrait-monster.shy .plush-eye{
       width: 16px;
       height: 14px;
       top: 13px;
       border-radius: 50%;
-    }
-    #monster.shy .plush-eye::after, .portrait-monster.shy .plush-eye::after {
+    }#monster.shy .plush-eye::after, .monster.shy .plush-eye::after, .portrait-monster.shy .plush-eye::after{
       width: 7px; height: 7px; top: 5px;
-    }
-    #monster.shy .plush-eye.l::after, .portrait-monster.shy .plush-eye.l::after { left: 7px; }
-    #monster.shy .plush-eye.r::after, .portrait-monster.shy .plush-eye.r::after { left: 2px; }
-    #monster.shy .plush-mouth, .portrait-monster.shy .plush-mouth {
+    }#monster.shy .plush-eye.l::after, .monster.shy .plush-eye.l::after, .portrait-monster.shy .plush-eye.l::after{ left: 7px; }#monster.shy .plush-eye.r::after, .monster.shy .plush-eye.r::after, .portrait-monster.shy .plush-eye.r::after{ left: 2px; }#monster.shy .plush-mouth, .monster.shy .plush-mouth, .portrait-monster.shy .plush-mouth{
       width: 8px;
       height: 3px;
       border-bottom: 2px solid #3d2a18;
@@ -724,23 +747,16 @@
       top: 36px;
       border-top: none;
       transform: translateX(-50%);
-    }
-    #monster.shy .plush-blush, .portrait-monster.shy .plush-blush { opacity: 0.7; }
-
-    #monster.resistant .plush, .portrait-monster.resistant .plush { animation: resistShake 0.45s ease-in-out infinite; }
-    #monster.resistant .plush-eye, .portrait-monster.resistant .plush-eye {
+    }#monster.shy .plush-blush, .monster.shy .plush-blush, .portrait-monster.shy .plush-blush{ opacity: 0.7; }#monster.resistant .plush, .monster.resistant .plush, .portrait-monster.resistant .plush{ animation: resistShake 0.45s ease-in-out infinite; }#monster.resistant .plush-eye, .monster.resistant .plush-eye, .portrait-monster.resistant .plush-eye{
       width: 17px;
       height: 17px;
       top: 11px;
       transform: none;
-    }
-    #monster.resistant .plush-eye.l::after, .portrait-monster.resistant .plush-eye.l::after {
+    }#monster.resistant .plush-eye.l::after, .monster.resistant .plush-eye.l::after, .portrait-monster.resistant .plush-eye.l::after{
       top: 2px; left: 2px; width: 9px; height: 9px;
-    }
-    #monster.resistant .plush-eye.r::after, .portrait-monster.resistant .plush-eye.r::after {
+    }#monster.resistant .plush-eye.r::after, .monster.resistant .plush-eye.r::after, .portrait-monster.resistant .plush-eye.r::after{
       top: 2px; left: 6px; width: 9px; height: 9px;
-    }
-    #monster.resistant .plush-mouth, .portrait-monster.resistant .plush-mouth {
+    }#monster.resistant .plush-mouth, .monster.resistant .plush-mouth, .portrait-monster.resistant .plush-mouth{
       border-bottom: none;
       border-top: 2.5px solid #3d2a18;
       border-radius: 10px 10px 0 0;
@@ -748,37 +764,25 @@
       height: 4px;
       width: 14px;
       transform: translateX(-50%);
-    }
-
-    #monster.sleepy .plush, .portrait-monster.sleepy .plush { animation: breathe 4.2s ease-in-out infinite; }
-    #monster.sleepy .plush-eye, .portrait-monster.sleepy .plush-eye {
+    }#monster.sleepy .plush, .monster.sleepy .plush, .portrait-monster.sleepy .plush{ animation: breathe 4.2s ease-in-out infinite; }#monster.sleepy .plush-eye, .monster.sleepy .plush-eye, .portrait-monster.sleepy .plush-eye{
       height: 5px;
       width: 16px;
       top: 19px;
       border-radius: 6px;
       background: #ffffff;
       box-shadow: 0 1px 2px rgba(60, 40, 20, 0.25);
-    }
-    #monster.sleepy .plush-eye::after, .portrait-monster.sleepy .plush-eye::after {
+    }#monster.sleepy .plush-eye::after, .monster.sleepy .plush-eye::after, .portrait-monster.sleepy .plush-eye::after{
       display: none;
-    }
-    #monster.sleepy .plush-mouth, .portrait-monster.sleepy .plush-mouth {
+    }#monster.sleepy .plush-mouth, .monster.sleepy .plush-mouth, .portrait-monster.sleepy .plush-mouth{
       width: 7px;
       height: 3px;
       top: 37px;
       opacity: 0.7;
-    }
-
-    #monster.exploring .plush, .portrait-monster.exploring .plush { animation: walkBob 0.45s ease-in-out infinite; }
-    #monster.exploring .plush-eye.l, .portrait-monster.exploring .plush-eye.l { transform: none; }
-    #monster.exploring .plush-eye.r, .portrait-monster.exploring .plush-eye.r { transform: none; }
-    #monster.exploring .plush-eye.l::after, .portrait-monster.exploring .plush-eye.l::after {
+    }#monster.exploring .plush, .monster.exploring .plush, .portrait-monster.exploring .plush{ animation: walkBob 0.45s ease-in-out infinite; }#monster.exploring .plush-eye.l, .monster.exploring .plush-eye.l, .portrait-monster.exploring .plush-eye.l{ transform: none; }#monster.exploring .plush-eye.r, .monster.exploring .plush-eye.r, .portrait-monster.exploring .plush-eye.r{ transform: none; }#monster.exploring .plush-eye.l::after, .monster.exploring .plush-eye.l::after, .portrait-monster.exploring .plush-eye.l::after{
       top: 3px; left: 7px; width: 9px; height: 9px;
-    }
-    #monster.exploring .plush-eye.r::after, .portrait-monster.exploring .plush-eye.r::after {
+    }#monster.exploring .plush-eye.r::after, .monster.exploring .plush-eye.r::after, .portrait-monster.exploring .plush-eye.r::after{
       top: 4px; left: 4px; width: 9px; height: 9px;
-    }
-    #monster.hint-pulse .plush-body, .portrait-monster.hint-pulse .plush-body { animation: pulseGlow 1.2s ease-in-out infinite; }
+    }#monster.hint-pulse .plush-body, .monster.hint-pulse .plush-body, .portrait-monster.hint-pulse .plush-body{ animation: pulseGlow 1.2s ease-in-out infinite; }
 
     @keyframes breathe {
       0%, 100% { transform: scale(1, 1); }
@@ -832,6 +836,44 @@
     @keyframes fxRipple {
       0% { opacity: 0.8; transform: translate(-50%, -50%) scale(0.4); }
       100% { opacity: 0; transform: translate(-50%, -50%) scale(2.4); }
+    }
+
+    .fx.crumb {
+      font-size: 11px;
+      filter: drop-shadow(0 1px 1px rgba(40, 20, 10, 0.35));
+      animation: crumbPop 1.05s ease-out forwards;
+    }
+
+    @keyframes crumbPop {
+      0% { opacity: 0; transform: translate(-50%, -40%) scale(0.4) rotate(-20deg); }
+      35% { opacity: 1; transform: translate(-50%, -90%) scale(1.15) rotate(8deg); }
+      100% { opacity: 0; transform: translate(-50%, -160%) scale(0.85) rotate(18deg); }
+    }
+
+    .secret-crumb {
+      position: absolute;
+      z-index: 27;
+      width: 13px;
+      height: 13px;
+      margin: 0;
+      padding: 0;
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+      background:
+        radial-gradient(circle at 32% 28%, #8a5a32 0 28%, transparent 30%),
+        radial-gradient(circle at 68% 62%, #5a3418 0 22%, transparent 24%),
+        radial-gradient(circle at 50% 50%, #6b4423, #3d2412 70%);
+      box-shadow: 0 2px 4px rgba(40, 20, 10, 0.28);
+      animation: crumbWiggle 2.4s ease-in-out infinite;
+      pointer-events: auto;
+    }
+    .secret-crumb:hover { transform: scale(1.18); }
+    .secret-crumb:focus-visible { outline: 2px solid rgba(255, 220, 170, 0.8); outline-offset: 3px; }
+
+    @keyframes crumbWiggle {
+      0%, 100% { transform: translateY(0) rotate(-6deg); }
+      50% { transform: translateY(-3px) rotate(8deg); }
     }
 
     #overlay {
@@ -1012,6 +1054,60 @@
       0% { box-shadow: 0 30px 80px rgba(0,0,0,0.45), inset 0 0 0 3px rgba(255,255,255,0.08); }
       40% { box-shadow: 0 30px 80px rgba(0,0,0,0.45), inset 0 0 36px rgba(180, 200, 220, 0.3); }
       100% { box-shadow: 0 30px 80px rgba(0,0,0,0.45), inset 0 0 0 3px rgba(255,255,255,0.08); }
+    }
+
+    #calm-hud {
+      position: absolute;
+      left: 50%;
+      top: 10px;
+      transform: translateX(-50%);
+      z-index: 40;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.28rem;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.45s ease;
+    }
+    #calm-hud.visible { opacity: 1; }
+    #calm-label {
+      font-size: 0.62rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(90, 70, 56, 0.72);
+      background: rgba(255, 248, 240, 0.72);
+      padding: 0.18rem 0.55rem;
+      border-radius: 999px;
+    }
+    .calm-bar {
+      width: min(160px, 36vw);
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(60, 40, 30, 0.14);
+      overflow: hidden;
+    }
+    #calm-fill {
+      display: block;
+      height: 100%;
+      width: 22%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #c47868, #e8b86d);
+      transition: width 0.35s ease, background 0.45s ease;
+    }
+    #calm-hud.settled #calm-fill {
+      background: linear-gradient(90deg, #7aab8c, #c5d48a);
+    }
+    #calm-hud.restless #calm-fill {
+      background: linear-gradient(90deg, #c47868, #d4886a);
+    }
+    #camera-btn.needs-calm {
+      animation: camRestless 1.1s ease-in-out infinite;
+    }
+    @keyframes camRestless {
+      0%, 100% { filter: none; transform: translateY(0) rotate(0deg); }
+      30% { filter: saturate(1.1); transform: translateY(-1px) rotate(-3deg); }
+      70% { transform: translateY(1px) rotate(3deg); }
     }
 
     /* Side journal icon — always available */
@@ -1518,7 +1614,14 @@
       transform: translateY(0);
       pointer-events: auto;
     }
-    #camera-btn:hover { transform: translateY(-2px) scale(1.04); background: rgba(60,48,40,0.5); }
+    #camera-btn.visible.pulse-invite {
+      animation: camInvite 1.7s ease-in-out infinite;
+    }
+    @keyframes camInvite {
+      0%, 100% { box-shadow: 0 10px 28px rgba(0,0,0,0.35); transform: translateY(0) scale(1); }
+      50% { box-shadow: 0 10px 28px rgba(0,0,0,0.35), 0 0 0 6px rgba(255, 220, 170, 0.28); transform: translateY(-2px) scale(1.06); }
+    }
+    #camera-btn:hover { transform: translateY(-2px) scale(1.04); background: rgba(60,48,40,0.5); animation: none; }
     #camera-btn:disabled {
       opacity: 0.55;
       cursor: wait;
@@ -1585,6 +1688,7 @@
       transform: rotate(-1.5deg);
       max-width: min(460px, 92%);
       max-height: min(92vh, 920px);
+      overflow-x: hidden;
       overflow-y: auto;
     }
     .photo-sheet canvas {
@@ -1605,6 +1709,45 @@
         radial-gradient(ellipse at 50% 35%, rgba(255,255,255,0.35), transparent 55%),
         linear-gradient(180deg, #c8dce8 0%, #e8d5c4 46%, #c4a484 100%);
       box-shadow: inset 0 0 40px rgba(60,40,30,0.12);
+    }
+    .photo-portrait.mode-room {
+      background: #241c18;
+    }
+    .photo-portrait .room-capture-frame {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    .photo-portrait .room-shot {
+      position: absolute;
+      top: 0;
+      left: 0;
+      margin: 0;
+      transform-origin: top left;
+      pointer-events: none;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .photo-portrait .room-shot #door,
+    .photo-portrait .room-shot button {
+      pointer-events: none !important;
+    }
+    .photo-portrait .room-caption-pill {
+      position: absolute;
+      left: 50%;
+      bottom: 10px;
+      transform: translateX(-50%);
+      z-index: 8;
+      background: rgba(40,28,22,0.72);
+      color: #f7ebe3;
+      font-size: 0.82rem;
+      padding: 0.35rem 1rem;
+      border-radius: 999px;
+      white-space: nowrap;
+      max-width: 92%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      pointer-events: none;
     }
     .photo-portrait .portrait-stage {
       position: absolute;
@@ -1847,6 +1990,29 @@
       margin-bottom: 0.25rem;
       color: #8a5a4a;
     }
+    .metaphor-card.wants {
+      border-left-color: #7a9cbc;
+      background: rgba(200, 220, 240, 0.38);
+    }
+    .metaphor-card.wants strong { color: #5a7088; }
+    .metaphor-card.subcon {
+      border-left-color: #c47868;
+      background: rgba(255, 240, 230, 0.45);
+    }
+    .report-section-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #7a6550;
+      margin: 0.85rem 0 0.35rem;
+    }
+    .report-hint {
+      font-size: 0.75rem;
+      font-style: italic;
+      color: #8a7060;
+      margin: 0 0 0.55rem;
+      line-height: 1.4;
+    }
 
   </style>
 </head>
@@ -1856,6 +2022,13 @@
       <div id="atmosphere" aria-hidden="true"></div>
       <div id="mood-veil" aria-hidden="true"></div>
       <div id="dust" aria-hidden="true"></div>
+
+      <div id="calm-hud" aria-live="polite">
+        <span id="calm-label">restless</span>
+        <div class="calm-bar" title="Cookie temper">
+          <i id="calm-fill"></i>
+        </div>
+      </div>
 
       <div class="window">
         <div class="curtain left"></div>
@@ -1888,7 +2061,7 @@
       <div class="obj" id="obj-clock" data-obj="clock" style="left:84%; top:46%;">🕰️</div>
       <div class="obj" id="obj-shell" data-obj="shell" style="left:40%; top:58%;">🐚</div>
 
-      <div id="monster" class="idle" style="left:58%; top:68%;">
+      <div id="monster" class="monster idle" style="left:58%; top:68%;">
         <div class="mood-aura" aria-hidden="true"></div>
         <div class="mood-chip" id="mood-chip">Hearth-Drowsing Sprite</div>
         <div class="plush">
@@ -1909,7 +2082,7 @@
 
       <div id="room-title" aria-hidden="true">
         <h1>The Little Monster in the Room</h1>
-        <p>a self-discovery journey</p>
+        <p>soothe the temper · frame your ideal</p>
       </div>
 
       <div id="overlay">
@@ -1925,7 +2098,7 @@
     </div>
 
     <div id="journal-dock">
-      <button type="button" id="camera-btn" aria-label="Take a picture of this room" title="Keep this room">📷</button>
+      <button type="button" id="camera-btn" aria-label="Photograph your ideal room" title="Photograph the whole room">📷</button>
       <button type="button" id="journal-btn" aria-label="Open the tiny journal" title="Journal">
         <span class="book" aria-hidden="true"></span>
         <span id="journal-badge" aria-hidden="true"></span>
@@ -1945,7 +2118,7 @@
           <div class="journal-actions">
             <button type="button" id="summary-btn">Personality summary</button>
           </div>
-          <span>The room writes what hands keep doing.</span>
+          <span>Wishes in photos. Patterns in play.</span>
         </div>
       </div>
     </div>
@@ -1953,7 +2126,7 @@
     <div id="report-panel" role="dialog" aria-modal="true" aria-labelledby="report-title" hidden>
       <div class="report-sheet">
         <button type="button" id="report-close" aria-label="Close summary">×</button>
-        <h2 id="report-title">A reflection</h2>
+        <h2 id="report-title">Wants &amp; undercurrents</h2>
         <div class="report-source" id="report-source"></div>
         <div class="report-traits" id="report-traits"></div>
         <div id="report-body"></div>
@@ -1980,17 +2153,18 @@
       <div class="photo-sheet">
         <div class="photo-portrait" id="photo-portrait" aria-hidden="true"></div>
         <canvas id="photo-canvas" width="840" height="560"></canvas>
-        <div class="photo-caption" id="photo-caption">A close-up keepsake of your little monster</div>
+        <div class="photo-caption" id="photo-caption">A keepsake of your ideal room</div>
         <div class="photo-status" id="photo-status"></div>
 
         <div class="photo-unlock" id="photo-unlock" hidden>
           <div class="photo-unlock-title">Realistic felt photos aren’t set up yet</div>
-          <p class="photo-unlock-lead">You still get a zoomed portrait of your monster. The site owner can add a free Pollinations pass for optional AI felt versions.</p>
+          <p class="photo-unlock-lead">You still get a zoomed portrait of your cookie. The site owner can add a free Pollinations pass for optional AI felt versions.</p>
           <p class="photo-unlock-note">Owner tip: create a free <code>pk_</code> key at <a href="https://enter.pollinations.ai/keys" target="_blank" rel="noopener">enter.pollinations.ai/keys</a> and paste it into <code>SITE_IMG_KEY</code> in the page.</p>
         </div>
 
         <div class="photo-actions">
-          <button type="button" class="primary" id="photo-regen">Retake close-up</button>
+          <button type="button" class="primary" id="photo-zoom">Zoom into cookie</button>
+          <button type="button" id="photo-regen">Retake room</button>
           <button type="button" id="photo-ai" hidden>Make realistic felt photo</button>
           <button type="button" id="photo-download">Save keepsake</button>
           <button type="button" id="photo-close">Close</button>
@@ -2044,6 +2218,7 @@
   const photoClose = document.getElementById("photo-close");
   const photoStatus = document.getElementById("photo-status");
   const photoRegen = document.getElementById("photo-regen");
+  const photoZoom = document.getElementById("photo-zoom");
   const photoAi = document.getElementById("photo-ai");
   const photoUnlock = document.getElementById("photo-unlock");
   // One free Pollinations publishable key (pk_…) powers optional realistic felt photos for every visitor.
@@ -2051,6 +2226,8 @@
   const SITE_IMG_KEY = "";
   let lastPhotoScene = null;
   let lastPhotoProfile = null;
+  let photoMode = "room"; // "room" | "cookie"
+  let wantsCapture = null;
   const traces = {
     hearts: document.getElementById("traceHearts"),
     grid: document.getElementById("traceGrid"),
@@ -2097,7 +2274,23 @@
     unlockedJournal: new Set(),
     unreadJournal: new Set(),
     journalOpen: false,
+    discoveries: new Set(),
+    rewardMilestones: new Set(),
+    unlockedDecor: new Set(),
+    mysteryCooldownUntil: 0,
+    onboardingDone: false,
+    calm: 18,
+    calmMethods: { softPet: 0, gift: 0, patience: 0, order: 0, space: 0 },
+    petPace: [],
+    lastPatienceAt: 0,
+    lastSpaceCalmAt: 0,
+    mischiefCount: 0,
   };
+
+  const dust = document.getElementById("dust");
+  const calmHud = document.getElementById("calm-hud");
+  const calmLabelEl = document.getElementById("calm-label");
+  const calmFill = document.getElementById("calm-fill");
 
   const ORDERED_SLOTS = [
     { left: 72, top: 55 },
@@ -2171,6 +2364,50 @@
     },
   };
 
+  /* Rewards unlock a secret journal note + a keepable decor item */
+  const REWARD_GIFTS = {
+    "warmth-crumbs": {
+      noteId: "secret-warmth",
+      decor: { id: "obj-ribbon", key: "ribbon", emoji: "🎀", label: "soft ribbon", left: 54, top: 58 },
+    },
+    "gift-glow": {
+      noteId: "secret-letter",
+      decor: { id: "obj-letter", key: "letter", emoji: "💌", label: "tiny letter", left: 36, top: 64 },
+    },
+    "arrange-sparkle": {
+      noteId: "secret-frame",
+      decor: { id: "obj-frame", key: "frame", emoji: "🖼️", label: "little frame", left: 70, top: 48 },
+    },
+    "play-depth": {
+      noteId: "secret-key",
+      decor: { id: "obj-key", key: "key", emoji: "🗝️", label: "brass key", left: 24, top: 54 },
+    },
+    "gentle-dance": {
+      noteId: "secret-jar",
+      decor: { id: "obj-jar", key: "jar", emoji: "🫧", label: "wish jar", left: 60, top: 70 },
+    },
+    "wonder-sky": {
+      noteId: "secret-moon",
+      decor: { id: "obj-moon", key: "moon", emoji: "🌙", label: "pocket moon", left: 16, top: 60 },
+    },
+    "blink-move": {
+      noteId: "secret-mirror",
+      decor: { id: "obj-mirror", key: "mirror", emoji: "🪞", label: "whisper mirror", left: 78, top: 62 },
+    },
+    "star-sky": {
+      noteId: "secret-lantern",
+      decor: { id: "obj-lantern", key: "lantern", emoji: "🏮", label: "paper lantern", left: 44, top: 50 },
+    },
+    "crumb-found": {
+      noteId: "secret-crumb-note",
+      decor: { id: "obj-bitecookie", key: "bitecookie", emoji: "🍪", label: "spare cookie", left: 48, top: 66 },
+    },
+    "first-capture": {
+      noteId: "secret-snapshot",
+      decor: { id: "obj-polaroid", key: "polaroid", emoji: "📸", label: "room snapshot", left: 82, top: 56 },
+    },
+  };
+
   /* Mirror lines speak about the room / creature — never label the player */
   const REFLECTIONS = {
     gentleness: [
@@ -2206,6 +2443,12 @@
 
   /* Journal: room notes unlock first; self notes arrive later — soft, never diagnostic labels */
   const JOURNAL_ENTRIES = [
+    {
+      id: "how-to-begin",
+      kind: "room",
+      when: () => state.interactive,
+      text: "Invitation: arrange this room into the version you wish were true. Find the cookie face that feels like your ideal mood. Then take a picture — that keepsake is what you want. How you keep playing shows quieter patterns.",
+    },
     {
       id: "first-touch",
       kind: "room",
@@ -2285,6 +2528,96 @@
       text: "Sometimes you step back. Distance, for you, can be another way of arriving.",
     },
     {
+      id: "crumb-trail",
+      kind: "room",
+      when: () => state.discoveries.size >= 1,
+      text: "A crumb of wonder appeared. The room rewards curiosity with small, edible mysteries.",
+    },
+    {
+      id: "blank-on-purpose",
+      kind: "metaphor",
+      when: () => journeyDepth() >= 10 && state.totalActions >= 4,
+      text: "The rest of this page is blank on purpose. Keep touching. Some sentences only appear after you get a little lost.",
+    },
+    {
+      id: "secret-blink",
+      kind: "secret",
+      when: () => state.discoveries.has("blink-move"),
+      text: "Secret note: while you blinked, the room rearranged itself. Keep the whisper mirror — it remembers what moved.",
+    },
+    {
+      id: "secret-sky",
+      kind: "secret",
+      when: () => state.discoveries.has("star-sky"),
+      text: "Secret note: a star found the window and remembered night. The paper lantern is yours to hang wherever dusk feels friendly.",
+    },
+    {
+      id: "secret-warmth",
+      kind: "secret",
+      when: () => state.discoveries.has("warmth-crumbs"),
+      text: "Secret note: warmth leaves ribbon-trails. You may keep the soft ribbon and tie it wherever the cookie feels safest.",
+    },
+    {
+      id: "secret-letter",
+      kind: "secret",
+      when: () => state.discoveries.has("gift-glow"),
+      text: "Secret note: a gift that was accepted left an unopened letter. Place it where the room can keep saying stay.",
+    },
+    {
+      id: "secret-frame",
+      kind: "secret",
+      when: () => state.discoveries.has("arrange-sparkle"),
+      text: "Secret note: neat hands unlock a little frame. Decorate with it — arrangement is also a kind of portrait.",
+    },
+    {
+      id: "secret-key",
+      kind: "secret",
+      when: () => state.discoveries.has("play-depth"),
+      text: "Secret note: curiosity earns a brass key. It opens nothing obvious. That is the point — keep exploring.",
+    },
+    {
+      id: "secret-jar",
+      kind: "secret",
+      when: () => state.discoveries.has("gentle-dance"),
+      text: "Secret note: soft hands woke a wish jar. Fill the corner with it; gentleness likes a place to rest.",
+    },
+    {
+      id: "secret-moon",
+      kind: "secret",
+      when: () => state.discoveries.has("wonder-sky"),
+      text: "Secret note: wonder pocketed a moon. Drag it near the window if you want the night to listen.",
+    },
+    {
+      id: "secret-crumb-note",
+      kind: "secret",
+      when: () => state.discoveries.has("crumb-found"),
+      text: "Secret note: a crumb answered you with a spare cookie. Another companion for the shelf of small joys.",
+    },
+    {
+      id: "secret-snapshot",
+      kind: "secret",
+      when: () => state.discoveries.has("first-capture"),
+      text: "Secret note: you kept a picture of the ideal room. The snapshot charm is yours — a reminder of the wish you framed after the temper softened.",
+    },
+    {
+      id: "temper-lesson",
+      kind: "room",
+      when: () => state.mischiefCount >= 4,
+      text: "The cookie keeps unmaking neatness. Temper is part of the weather here — stillness has to be earned, not ordered.",
+    },
+    {
+      id: "calm-soft",
+      kind: "self",
+      when: () => (state.calmMethods.softPet || 0) >= 4,
+      text: "Soft hands keep returning. You may be teaching unrest that tenderness is a place to land.",
+    },
+    {
+      id: "calm-wait",
+      kind: "self",
+      when: () => (state.calmMethods.patience || 0) + (state.calmMethods.space || 0) >= 3,
+      text: "You let quiet do some of the work. Waiting and not-chasing are becoming part of how you meet a living will.",
+    },
+    {
       id: "room-pattern",
       kind: "room",
       when: () => journeyDepth() >= 28,
@@ -2307,6 +2640,12 @@
       kind: "room",
       when: () => state.drags >= 6 || state.organizeCount >= 3,
       text: "The way objects sit is becoming handwriting. Arrangement itself is starting to speak.",
+    },
+    {
+      id: "capture-want",
+      kind: "self",
+      when: () => !!wantsCapture,
+      text: "You kept a photograph. That frame is a wish: ideal room, ideal cookie face. Compare it later with what your hands kept doing.",
     },
     {
       id: "self-finale",
@@ -2368,14 +2707,106 @@
 
   function spawnFx(leftPct, topPct, kind) {
     const el = document.createElement("div");
-    el.className = kind === "ripple" ? "fx ripple" : "fx";
+    el.className = kind === "ripple" ? "fx ripple" : kind === "crumb" ? "fx crumb" : "fx";
     if (kind === "heart") el.textContent = pick(["♡", "˚", "❀"]);
     if (kind === "spark") el.textContent = pick(["✧", "·", "✦"]);
     if (kind === "push") el.textContent = pick(["·", "˚"]);
+    if (kind === "crumb") el.textContent = pick(["•", "●", "◦"]);
     el.style.left = `${leftPct}%`;
     el.style.top = `${topPct}%`;
     room.appendChild(el);
-    setTimeout(() => el.remove(), 950);
+    setTimeout(() => el.remove(), kind === "crumb" ? 1100 : 950);
+  }
+
+  function showerCrumbs(aroundLeft, aroundTop, count = 5) {
+    for (let i = 0; i < count; i += 1) {
+      setTimeout(() => {
+        spawnFx(aroundLeft + rand(-8, 8), aroundTop + rand(-6, 6), "crumb");
+      }, i * 70);
+    }
+  }
+
+  function flashDust(ms = 2200) {
+    if (!dust) return;
+    dust.style.opacity = "0.55";
+    setTimeout(() => { dust.style.opacity = ""; }, ms);
+  }
+
+  function twinkleStars() {
+    room.classList.remove("star-twinkle");
+    void room.offsetWidth;
+    room.classList.add("star-twinkle");
+    setTimeout(() => room.classList.remove("star-twinkle"), 2400);
+  }
+
+  function awardDiscovery(id, hint) {
+    if (state.discoveries.has(id)) return false;
+    state.discoveries.add(id);
+    if (hint) showFleetingHint(hint);
+    bumpTrait("curiosity", 1.2);
+    deliverRewardGift(id);
+    updateJournal();
+    updateTraces();
+    return true;
+  }
+
+  function spawnRewardDecor(def) {
+    if (!def || document.getElementById(def.id) || state.unlockedDecor.has(def.id)) return false;
+    state.unlockedDecor.add(def.id);
+    const el = document.createElement("div");
+    el.className = "obj reward-item reward-new";
+    el.id = def.id;
+    el.dataset.obj = def.key;
+    el.dataset.reward = "1";
+    el.title = def.label;
+    el.setAttribute("aria-label", def.label);
+    el.textContent = def.emoji;
+    setPos(el, def.left, def.top);
+    room.insertBefore(el, monster);
+    objects = getObjects();
+    spawnFx(def.left, def.top, "spark");
+    showerCrumbs(def.left, def.top, 4);
+    setTimeout(() => el.classList.remove("reward-new"), 1000);
+    return true;
+  }
+
+  function deliverRewardGift(rewardId) {
+    const gift = REWARD_GIFTS[rewardId];
+    if (!gift) return;
+    const spawned = spawnRewardDecor(gift.decor);
+    if (spawned) {
+      showFloatNote(`A secret note unlocked — and a keepsake appeared: ${gift.decor.label}. Drag it anywhere.`, 5200);
+      journalBtn.classList.add("has-new");
+    }
+  }
+
+  function spawnSecretCrumb(leftPct, topPct) {
+    if (room.querySelector(".secret-crumb")) return;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "secret-crumb";
+    btn.setAttribute("aria-label", "A mysterious crumb");
+    btn.title = "?";
+    btn.style.left = `${leftPct}%`;
+    btn.style.top = `${topPct}%`;
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const p = {
+        left: parseFloat(btn.style.left) || leftPct,
+        top: parseFloat(btn.style.top) || topPct,
+      };
+      showerCrumbs(p.left, p.top, 6);
+      spawnFx(p.left, p.top, "heart");
+      awardDiscovery("crumb-found", "A crumb answered.");
+      flashRoom("warm");
+      bumpTrait("gentleness", 0.8);
+      btn.remove();
+      updateAtmosphere();
+    });
+    room.appendChild(btn);
+    setTimeout(() => {
+      if (btn.isConnected) btn.remove();
+    }, 18000);
   }
 
   function flashRoom(mode) {
@@ -2405,6 +2836,173 @@
     updateTraces();
     updateJournal();
     maybeReflect();
+    maybeRewardPlay();
+  }
+
+  function maybeRewardPlay() {
+    const m = getPos(monster);
+    const milestones = [
+      {
+        id: "warmth-crumbs",
+        when: () => state.pets >= 3,
+        run: () => {
+          showerCrumbs(m.left + 4, m.top, 7);
+          setMonsterState("happy");
+          flashRoom("warm");
+          showFleetingHint("Warmth left crumbs.");
+          awardDiscovery("warmth-crumbs");
+        },
+      },
+      {
+        id: "gift-glow",
+        when: () => state.giftsAccepted >= 1,
+        run: () => {
+          showerCrumbs(m.left, m.top - 2, 5);
+          spawnFx(m.left + 2, m.top, "heart");
+          showFleetingHint("The gift settled into the room.");
+          awardDiscovery("gift-glow");
+        },
+      },
+      {
+        id: "arrange-sparkle",
+        when: () => state.organizeCount >= 2 || state.drags >= 6,
+        run: () => {
+          twinkleStars();
+          flashDust(1800);
+          objects.forEach((o) => spawnFx(getPos(o).left, getPos(o).top, "spark"));
+          showFleetingHint("The room noticed your arranging.");
+          awardDiscovery("arrange-sparkle");
+        },
+      },
+      {
+        id: "play-depth",
+        when: () => state.totalActions >= 10,
+        run: () => {
+          showerCrumbs(rand(25, 70), rand(45, 70), 8);
+          twinkleStars();
+          showFloatNote("Keep going — blank pages and odd crumbs appear for the curious.", 5200);
+          awardDiscovery("play-depth");
+        },
+      },
+      {
+        id: "gentle-dance",
+        when: () => traits.gentleness >= 18,
+        run: () => {
+          setMonsterState("happy");
+          showerCrumbs(m.left + 3, m.top, 6);
+          showMirrorLine("Softness answered soft hands.", 2800);
+          awardDiscovery("gentle-dance");
+        },
+      },
+      {
+        id: "wonder-sky",
+        when: () => traits.curiosity >= 16,
+        run: () => {
+          twinkleStars();
+          flashDust(2600);
+          spawnSecretCrumb(rand(18, 78), rand(42, 62));
+          showFleetingHint("A crumb hid itself on purpose.");
+          awardDiscovery("wonder-sky");
+        },
+      },
+    ];
+
+    milestones.forEach((mile) => {
+      if (state.rewardMilestones.has(mile.id)) return;
+      try {
+        if (!mile.when()) return;
+      } catch (_) {
+        return;
+      }
+      state.rewardMilestones.add(mile.id);
+      mile.run();
+    });
+  }
+
+  function maybeMysteryEvent() {
+    if (!state.interactive || state.journalOpen || !leavePanel.hidden || !photoPanel.hidden) return;
+    if (state.totalActions < 2 && journeyDepth() < 10) return;
+    const t = now();
+    if (t < state.mysteryCooldownUntil) return;
+    if (Math.random() > 0.07) return;
+
+    const idle = (t - state.lastInteractAt) / 1000;
+    const pool = [];
+    if (idle >= 4 || Math.random() < 0.35) pool.push("blink-move");
+    if (journeyDepth() >= 8) pool.push("star-sky");
+    if (state.totalActions >= 4) pool.push("mood-glitch", "cryptic", "crumb-appear");
+    if (traits.curiosity >= 8) pool.push("whisper-object");
+    if (!pool.length) return;
+
+    const kind = pick(pool);
+    state.mysteryCooldownUntil = t + rand(18000, 36000);
+
+    if (kind === "blink-move") {
+      const obj = pick(objects.filter((o) => !state.attachedGifts.has(o.id)));
+      if (!obj) return;
+      const p = getPos(obj);
+      setPos(obj, clamp(p.left + rand(-14, 14), 8, 88), clamp(p.top + rand(-10, 10), 40, 82));
+      spawnFx(p.left, p.top, "spark");
+      awardDiscovery("blink-move", "Something moved while you blinked.");
+      showFloatNote("Not everything waits for your hands.", 4200);
+      return;
+    }
+
+    if (kind === "star-sky") {
+      twinkleStars();
+      flashDust(2400);
+      const sky = document.querySelector(".window");
+      if (sky) {
+        const before = sky.style.filter;
+        sky.style.filter = "brightness(1.18) saturate(1.2)";
+        setTimeout(() => { sky.style.filter = before; }, 1600);
+      }
+      awardDiscovery("star-sky", "A star remembered night.");
+      showFloatNote("The window changed its mind about the sky.", 4000);
+      return;
+    }
+
+    if (kind === "mood-glitch") {
+      const prev = state.monsterState;
+      const odd = pick(["shy", "curious", "resistant", "happy", "sleepy"]);
+      setMonsterState(odd);
+      if (moodChip) {
+        const old = moodChip.textContent;
+        moodChip.textContent = pick(["…?", "half-a-wish", "unfinished name"]);
+        setTimeout(() => {
+          moodChip.textContent = old;
+          if (state.monsterState === odd) setMonsterState(prev);
+        }, 1600);
+      } else {
+        setTimeout(() => setMonsterState(prev), 1600);
+      }
+      showFleetingHint("The face flickered.");
+      return;
+    }
+
+    if (kind === "cryptic") {
+      showFloatNote(pick([
+        "A sentence almost formed, then hid again.",
+        "The corner knows something you have not asked yet.",
+        "If you rearrange once more, a different secret may wake.",
+        "Some rewards only appear after you get a little lost.",
+      ]), 4800);
+      bumpTrait("curiosity", 0.6);
+      return;
+    }
+
+    if (kind === "crumb-appear") {
+      spawnSecretCrumb(rand(14, 82), rand(40, 68));
+      showFleetingHint("…?");
+      return;
+    }
+
+    if (kind === "whisper-object") {
+      const obj = pick(objects);
+      obj.classList.add("hint-shimmer");
+      setTimeout(() => obj.classList.remove("hint-shimmer"), 2800);
+      showFloatNote("One object wants attention. It will not say why.", 4200);
+    }
   }
 
   const MOOD_METAPHORS = {
@@ -2443,6 +3041,62 @@
     }
   }
 
+
+  function calmBand() {
+    if (state.calm >= 75) return "settled";
+    if (state.calm >= 55) return "softening";
+    if (state.calm >= 30) return "fidgety";
+    return "restless";
+  }
+
+  function isSettledForPhoto() {
+    return state.calm >= 65 && !["resistant", "exploring"].includes(state.monsterState);
+  }
+
+  function updateCalmUI() {
+    if (!calmHud) return;
+    if (state.interactive) calmHud.classList.add("visible");
+    else calmHud.classList.remove("visible");
+    const band = calmBand();
+    if (calmLabelEl) calmLabelEl.textContent = band;
+    if (calmFill) calmFill.style.width = `${Math.round(state.calm)}%`;
+    calmHud.classList.toggle("settled", band === "settled");
+    calmHud.classList.toggle("restless", band === "restless" || band === "fidgety");
+    if (cameraBtn) {
+      cameraBtn.classList.toggle("needs-calm", state.interactive && !isSettledForPhoto());
+      cameraBtn.classList.toggle("pulse-invite", state.interactive && isSettledForPhoto() && !wantsCapture);
+      if (!isSettledForPhoto()) cameraBtn.classList.remove("pulse-invite");
+      cameraBtn.title = isSettledForPhoto()
+        ? "Photograph the settled room"
+        : "Cookie is too restless — soothe it first";
+    }
+  }
+
+  function adjustCalm(delta, method) {
+    const prev = state.calm;
+    state.calm = clamp(state.calm + delta, 0, 100);
+    if (method && delta > 0) {
+      state.calmMethods[method] = (state.calmMethods[method] || 0) + 1;
+    }
+    updateCalmUI();
+    if (prev < 65 && state.calm >= 65) {
+      showFleetingHint("It settled… for now.");
+      if (!["happy", "sleepy", "idle"].includes(state.monsterState)) {
+        setMonsterState(pick(["happy", "sleepy", "idle"]));
+      }
+    } else if (prev >= 45 && state.calm < 28) {
+      showFleetingHint("Temper rising.");
+      if (Math.random() < 0.55) setMonsterState("resistant");
+    }
+  }
+
+  function dominantCalmMethod() {
+    const entries = Object.entries(state.calmMethods || {}).sort((a, b) => b[1] - a[1]);
+    if (!entries.length || entries[0][1] <= 0) return null;
+    return { id: entries[0][0], count: entries[0][1], all: Object.fromEntries(entries) };
+  }
+
+
   function facePointer() {
     const m = getPos(monster);
     const dx = state.pointer.x * 100 - (m.left + 3);
@@ -2470,16 +3124,16 @@
 
   function runIntro() {
     overlayTitle.textContent = "The Little Monster in the Room";
-    overlaySubtitle.textContent = "a self-discovery journey";
+    overlaySubtitle.textContent = "capture your ideal · discover your patterns";
     overlayText.textContent = "";
     requestAnimationFrame(() => {
       overlayTitle.classList.add("show");
       overlaySubtitle.classList.add("show");
     });
 
-    setTimeout(() => showOverlayLine("Something lives here."), 2800);
-    setTimeout(() => showOverlayLine("How you touch this room becomes its memory of you."), 5600);
-    setTimeout(() => showOverlayLine("Try something."), 8600);
+    setTimeout(() => showOverlayLine("This cookie has a temper. It will mess the room unless you coax it calm."), 2400);
+    setTimeout(() => showOverlayLine("Soft pets, gifts, quiet waiting, gentle tidying, or giving it space — find what soothes."), 5200);
+    setTimeout(() => showOverlayLine("When it settles, photograph the room you wish were true. How you calmed it reveals your patterns."), 8000);
     setTimeout(() => {
       overlayTitle.classList.remove("show");
       overlaySubtitle.classList.remove("show");
@@ -2490,13 +3144,18 @@
       state.lastInteractAt = now();
       state.journeyStartedAt = now();
       scheduleFloatNotes();
+      scheduleOnboarding();
       updateCameraVisibility();
-    }, 11200);
+      updateCalmUI();
+      setMonsterState("exploring");
+    }, 11800);
   }
 
   const FLOAT_LINES = [
+    "Too restless for a still picture? Try soft pets, a gift, quiet waiting, gentle tidying — or step back.",
+    "Forcing the cookie usually wakes its temper. Soothing is a puzzle with more than one answer.",
     "If this room does not feel like you, come back another time — you can reshape its reflection.",
-    "A different day may leave a different portrait. The door stays open.",
+    "Rewards unlock secret notes and new decor. Drag your keepsakes anywhere you like.",
     "Nothing here is final. Return whenever you want the room to meet you again.",
   ];
 
@@ -2504,19 +3163,44 @@
   let floatTimer = null;
 
   function showFloatNote(text, holdMs = 5200) {
-    if (state.journalOpen || !reportPanel.hidden) return;
+    if (state.journalOpen || !reportPanel.hidden || !photoPanel.hidden) return;
     floatNote.textContent = text;
     floatNote.classList.add("show");
     setTimeout(() => floatNote.classList.remove("show"), holdMs);
+  }
+
+  function scheduleOnboarding() {
+    setTimeout(() => {
+      if (!state.interactive || wantsCapture || state.onboardingDone) return;
+      showFloatNote("The cookie starts restless. Soften its temper before the camera will keep a still wish.", 6200);
+    }, 1600);
+
+    setTimeout(() => {
+      if (!state.interactive || wantsCapture) return;
+      cameraBtn.classList.add("visible", "pulse-invite");
+      showFleetingHint("The camera keeps wishes.");
+    }, 3800);
+
+    setTimeout(() => {
+      if (!state.interactive) return;
+      state.onboardingDone = true;
+      if (wantsCapture) return;
+      showFloatNote("When the temper meter says settled, take your picture. How you soothed it becomes part of your summary.", 5800);
+    }, 11000);
   }
 
   function scheduleFloatNotes() {
     // First gentle reminder after the player has spent a little time here
     setTimeout(() => {
       if (!state.interactive) return;
-      showFloatNote(FLOAT_LINES[0]);
-      floatIndex = 1;
-    }, 45000);
+      if (!wantsCapture) {
+        showFloatNote(FLOAT_LINES[0], 5800);
+        floatIndex = 1;
+        return;
+      }
+      showFloatNote(FLOAT_LINES[1]);
+      floatIndex = 2;
+    }, 42000);
 
     floatTimer = setInterval(() => {
       if (!state.interactive) return;
@@ -2645,7 +3329,13 @@
 
     journalPages.innerHTML = unlocked.map((entry) => {
       const isNew = state.unreadJournal.has(entry.id);
-      const label = entry.kind === "self" ? "About you" : entry.kind === "metaphor" ? "A metaphor" : "About the room";
+      const label = entry.kind === "self"
+        ? "About you"
+        : entry.kind === "metaphor"
+          ? "A metaphor"
+          : entry.kind === "secret"
+            ? "Secret note"
+            : "About the room";
       let body = `<p>${entry.text}</p>`;
       if (entry.id === "metaphor-self") {
         const profile = buildBehaviorProfile();
@@ -2717,32 +3407,32 @@
     const mood = state.monsterState;
     const intensity = clamp(0.35 + w.total / 45, 0.35, 1.35);
 
-    let wallTop = "#e8d5c4";
-    let wallBot = "#d4b8a5";
+    let wallTop = "#c8ddf0";
+    let wallBot = "#b5d0e8";
     let floor = "#c4a484";
     let floorBoard = "#b8956f";
     let skyTop = "#b8d4e8";
     let skyBot = "#f2e2c4";
 
-    wallTop = mixHex(wallTop, "#ffc8a8", Math.min(1, w.gentleness * intensity * 1.35));
-    wallBot = mixHex(wallBot, "#f0a888", Math.min(1, w.gentleness * intensity * 1.25));
+    wallTop = mixHex(wallTop, "#ffc8a8", Math.min(1, w.gentleness * intensity * 1.0));
+    wallBot = mixHex(wallBot, "#f0a888", Math.min(1, w.gentleness * intensity * 0.9));
     skyBot = mixHex(skyBot, "#ffd090", Math.min(1, w.gentleness * intensity * 1.4));
     floor = mixHex(floor, "#e0a070", Math.min(1, w.gentleness * intensity));
 
-    wallTop = mixHex(wallTop, "#b8c4d0", Math.min(1, w.control * intensity * 1.4));
-    wallBot = mixHex(wallBot, "#9aa8b8", Math.min(1, w.control * intensity * 1.3));
+    wallTop = mixHex(wallTop, "#9eb4cc", Math.min(1, w.control * intensity * 1.2));
+    wallBot = mixHex(wallBot, "#8aa0b8", Math.min(1, w.control * intensity * 1.1));
     skyTop = mixHex(skyTop, "#6a849c", Math.min(1, w.control * intensity * 1.5));
     skyBot = mixHex(skyBot, "#c0c8d0", Math.min(1, w.control * intensity * 1.2));
     floor = mixHex(floor, "#8a98a4", Math.min(1, w.control * intensity * 1.1));
     floorBoard = mixHex(floorBoard, "#708090", Math.min(1, w.control * intensity));
 
-    wallTop = mixHex(wallTop, "#e0b0e0", Math.min(1, w.curiosity * intensity * 1.35));
-    wallBot = mixHex(wallBot, "#c890d0", Math.min(1, w.curiosity * intensity * 1.25));
+    wallTop = mixHex(wallTop, "#c8b8e8", Math.min(1, w.curiosity * intensity * 1.15));
+    wallBot = mixHex(wallBot, "#b0a0d8", Math.min(1, w.curiosity * intensity * 1.05));
     skyTop = mixHex(skyTop, "#a888e8", Math.min(1, w.curiosity * intensity * 1.5));
     skyBot = mixHex(skyBot, "#f0c8e0", Math.min(1, w.curiosity * intensity));
 
-    wallTop = mixHex(wallTop, "#f0b898", Math.min(1, w.avoidance * intensity * 1.2));
-    wallBot = mixHex(wallBot, "#d89878", Math.min(1, w.avoidance * intensity * 1.15));
+    wallTop = mixHex(wallTop, "#d0c8e0", Math.min(1, w.avoidance * intensity * 0.9));
+    wallBot = mixHex(wallBot, "#b8b0c8", Math.min(1, w.avoidance * intensity * 0.85));
     floor = mixHex(floor, "#d09070", Math.min(1, (w.gentleness + w.avoidance) * 0.6 * intensity));
     floorBoard = mixHex(floorBoard, "#b87858", Math.min(1, (w.gentleness + w.avoidance) * 0.55 * intensity));
 
@@ -2971,6 +3661,53 @@
     return METAPHORS[profile.top] || METAPHORS.mixed;
   }
 
+  function atmosphereLabel(atm) {
+    const map = {
+      "atm-soft": "a soft, warm atmosphere — tenderness made visible",
+      "atm-ordered": "an ordered, cool atmosphere — clarity arranged into safety",
+      "atm-wonder": "a wondering atmosphere — lilac curiosity in the air",
+      "atm-tender": "a careful atmosphere — nearness held at a gentle distance",
+    };
+    return map[atm] || "a quiet undecided atmosphere — the room still listening";
+  }
+
+  function recordWantsCapture(profile, scene) {
+    wantsCapture = {
+      at: Date.now(),
+      mood: profile.monsterState || state.monsterState || "idle",
+      moodName: moodMetaphor(profile.monsterState || state.monsterState || "idle"),
+      atmosphere: state.atmosphere,
+      atmosphereText: atmosphereLabel(state.atmosphere),
+      metaphor: profile.metaphor,
+      arrangement: {
+        label: profile.arrangement.label,
+        style: profile.arrangement.style,
+        metaphor: profile.arrangement.metaphor,
+      },
+      scene: scene ? { title: scene.title, blurb: scene.blurb, craft: scene.craft } : null,
+      traits: { ...profile.traits },
+      top: profile.top,
+      second: profile.second,
+      calm: state.calm,
+      calmBand: calmBand(),
+      calmMethods: { ...state.calmMethods },
+      mischiefCount: state.mischiefCount,
+    };
+    cameraBtn.classList.remove("pulse-invite");
+    updateJournal();
+    if (!state.rewardMilestones.has("first-capture")) {
+      state.rewardMilestones.add("first-capture");
+      const m = getPos(monster);
+      showerCrumbs(m.left + 3, m.top, 8);
+      flashRoom("warm");
+      twinkleStars();
+      awardDiscovery("first-capture", "Wish kept — room portrait saved.");
+      setTimeout(() => {
+        showFloatNote("You can zoom into your cookie character from the photo. Keep playing for secret notes and decor.", 5600);
+      }, 900);
+    }
+  }
+
   function buildBehaviorProfile() {
     const w = traitWeights();
     const ranked = Object.entries(traits).sort((a, b) => b[1] - a[1]);
@@ -2993,6 +3730,11 @@
       monsterState: state.monsterState,
       depth: journeyDepth(),
       arrangement,
+      calm: state.calm,
+      calmBand: calmBand(),
+      calmMethods: { ...state.calmMethods },
+      mischiefCount: state.mischiefCount,
+      wantsCapture: wantsCapture ? { ...wantsCapture } : null,
     };
     profile.metaphor = pickSelfMetaphor(profile);
     return profile;
@@ -3002,58 +3744,123 @@
     const lines = [];
     const m = profile.metaphor;
     const a = profile.arrangement;
+    const wants = profile.wantsCapture;
 
-    lines.push("From the way this room changed, a quiet portrait appears.");
+    lines.push("This room holds two kinds of truth.");
+    lines.push("What you choose to keep in a photograph leans toward what you want.");
+    lines.push("How you coaxed a temperamental cookie toward stillness leans toward what your patterns already know.");
     lines.push("");
-    lines.push(`Your whimsical mirror: ${m.name}`);
+
+    lines.push("— What you want (the capture) —");
+    if (!wants) {
+      lines.push("No keepsake yet. When the cookie settles and you take a picture, that framed mood becomes a clue to what you hoped to hold still.");
+      lines.push("Until then, this section waits for a calmed moment and your camera.");
+    } else {
+      lines.push(`You framed a moment with ${wants.moodName} in ${wants.atmosphereText}.`);
+      if (wants.scene) {
+        lines.push(`The keepsake named itself “${wants.scene.title}.” ${wants.scene.blurb}`);
+      }
+      lines.push(`In that frame, your whimsical mirror looked like ${wants.metaphor.name}.`);
+      lines.push(wants.metaphor.text);
+      lines.push(`A want glimpsed there: ${wants.metaphor.need}.`);
+      lines.push(`The room’s arrangement in the photo felt ${wants.arrangement.label} — ${wants.arrangement.metaphor.name}: ${wants.arrangement.metaphor.text}`);
+      if (wants.calmBand) {
+        lines.push(`You waited until the temper felt ${wants.calmBand} before keeping the frame — stillness was part of the wish.`);
+      }
+      lines.push("A photograph is a wish made still: not always what you do by habit, but what you longed to keep.");
+    }
+
+    lines.push("");
+    lines.push("— How you soothed the temper (subconscious style) —");
+    const methods = profile.calmMethods || wants?.calmMethods || {};
+    const rankedMethods = Object.entries(methods).filter(([, n]) => n > 0).sort((a, b) => b[1] - a[1]);
+    const calmPortraits = {
+      softPet: "You reached for softness again and again — careful contact as a way to bargain with chaos. Subconsciously, tenderness may be how you ask storms to sit.",
+      gift: "You offered objects across the gap. Giving appeared as your bridge to calm — a habit of soothing through sharing, not only through holding.",
+      patience: "You waited. Stillness was your tool. Subconsciously, you may trust that unrest softens when it is not chased.",
+      order: "You quieted the room by placing things. Order was your lullaby — a practiced belief that shape can settle a living temper.",
+      space: "You stepped back when it bristled. Distance was care. Subconsciously, you may calm others by refusing to corner them.",
+    };
+    if (!rankedMethods.length) {
+      lines.push("You have not yet found a steady soothing path — or the visit is still early. The temper is a teacher; methods leave fingerprints later.");
+    } else {
+      const topMethod = rankedMethods[0][0];
+      lines.push(calmPortraits[topMethod] || calmPortraits.patience);
+      if (rankedMethods.length > 1 && rankedMethods[1][1] > 0) {
+        lines.push(`Another path also worked for you (${rankedMethods[1][0]}). Habit rarely soothes in only one dialect.`);
+      }
+      lines.push(`Soothe-counts this visit: ${rankedMethods.map(([k, n]) => `${k} ${n}`).join(" · ")}.`);
+    }
+    if ((profile.mischiefCount || 0) >= 6) {
+      lines.push("The cookie scattered the room often. You kept meeting mischief — persistence itself may be part of your undercurrent.");
+    }
+
+    lines.push("");
+    lines.push("— What your patterns already know (the play) —");
+    lines.push(`Across the visit, your whimsical undercurrent reads as ${m.name}.`);
     lines.push(m.text);
-    lines.push(`Inner need glimpsed here: ${m.need}.`);
+    lines.push(`A need that kept showing up in behavior: ${m.need}.`);
     lines.push("");
 
     const portraits = {
-      gentleness: "You tend to meet the world with softness. Your hands return to comfort, and living things seem safer when you are near.",
-      control: "You like the world to answer when you arrange it. Order steadies you — yet when something has a will of its own, friction appears.",
-      curiosity: "You notice before you claim. Wonder leads your choices; you poke at mysteries and wait for meaning to surface.",
-      avoidance: "You understand distance. Stepping back is not emptiness for you — it can be how you make room for closeness on your own terms.",
+      gentleness: "Your hands returned to comfort. Softness is not only a wish here — it is a practiced way of meeting the living thing in the room.",
+      control: "You rearranged often. Order may be how your body steadies unease, even when another will does not follow the map.",
+      curiosity: "You noticed, poked, waited. Wonder led more than claiming did — a subconscious habit of asking before settling.",
+      avoidance: "You left space. Stepping back appears not as emptiness, but as a practiced doorway into closeness on your own timing.",
     };
 
     if (profile.topVal < 10) {
-      lines.push("You are still early in the room. Patterns have not settled yet — keep touching, waiting, rearranging.");
+      lines.push("You are still early. Subconscious weather has not thickened yet — keep touching, waiting, rearranging.");
     } else {
       lines.push(portraits[profile.top] || portraits.curiosity);
       if (profile.secondVal > 12) {
-        lines.push(`Beside that, another weather (${profile.second}) also leaves fingerprints. You are a chord, not a single note.`);
+        lines.push(`Beside that, another undercurrent (${profile.second}) also left fingerprints. Habit is rarely a single note.`);
       }
     }
 
     lines.push("");
-    lines.push("How you arrange the room:");
-    lines.push(`Your pattern feels ${a.label}.`);
+    lines.push("How the room was lived (not only framed):");
+    lines.push(`Your ongoing arrangement feels ${a.label}.`);
     lines.push(`${a.metaphor.name} — ${a.metaphor.text}`);
-    lines.push(`(aligned touches: ${a.aligned}, nest-near objects: ${a.nestness}, togetherness: ${a.clustering}%)`);
 
     lines.push("");
     if (profile.pets >= profile.drags && profile.pets >= 3) {
-      lines.push("In practice: you reached toward the creature more than you tried to place it. Contact mattered.");
+      lines.push("In practice: contact outpaced rearranging. Your body reached for presence.");
     } else if (profile.drags > profile.pets + 2) {
-      lines.push("In practice: you moved things often. The room learned your urge to reposition what feels unsettled.");
+      lines.push("In practice: repositioning outpaced petting. Unease often asked to be moved, not held.");
     }
     if (profile.gives + profile.giftsAccepted >= 2) {
-      lines.push("You offered objects across the gap — a pattern of wanting to share space, not only manage it.");
+      lines.push("Offering objects across the gap appeared as a habit of sharing space, not only managing it.");
     }
     if (profile.organizeCount >= 3) {
-      lines.push("Neatness kept calling you. Alignment may be how you quiet unease.");
+      lines.push("Alignment kept calling. Neatness may be how this undercurrent quiets noise.");
     }
     if (traits.control > 25 && (state.monsterState === "shy" || state.monsterState === "resistant" || traits.avoidance > 12)) {
-      lines.push("When control rose, the little monster leaned away. The room cooled — a mirror of push-and-retreat.");
+      lines.push("When arranging sharpened, the companion leaned away. Push and retreat answered each other.");
     }
     if (traits.gentleness > 25) {
-      lines.push("Soft light gathered where you were kind. The atmosphere remembered tenderness.");
+      lines.push("Soft light gathered where kindness repeated. The atmosphere remembered a practiced tenderness.");
+    }
+
+    if (wants) {
+      lines.push("");
+      lines.push("— Between want and pattern —");
+      const wantTop = Object.entries(wants.traits || {}).sort((a, b) => b[1] - a[1])[0];
+      if (wantTop && wantTop[0] !== profile.top && profile.topVal >= 10) {
+        lines.push(`The keepsake leaned toward ${wantTop[0]}, while your hands across time leaned toward ${profile.top}. Wish and habit are allowed to differ — that gap is information, not a failure.`);
+      } else if (wantTop && wantTop[0] === profile.top) {
+        lines.push("What you framed and how you kept moving rhyme. Desire and habit may be speaking in the same soft voice.");
+      } else {
+        lines.push("Hold the photograph beside the visit. Notice what matches, and what the hands did when no one was posing.");
+      }
+      if (wants.arrangement?.style && wants.arrangement.style !== a.style) {
+        lines.push(`The photo held a ${wants.arrangement.label} room; the longer visit feels ${a.label}. One may be aspiration, the other the body’s default map.`);
+      }
     }
 
     lines.push("");
     lines.push("If this portrait does not feel like you, the door is there. Leave, return another time, and let the room meet you newly.");
-    lines.push("This is not a verdict — only a reflection of how you played, and how the room played you back.");
+    lines.push("This is not a verdict — only a reflection of what you wanted enough to keep, and what your play already revealed.");
     return lines.join("\n");
   }
 
@@ -3070,6 +3877,28 @@
     }).join("");
   }
 
+  function renderSummaryCards(profile) {
+    const wants = profile.wantsCapture;
+    let html = "";
+    html += `<div class="report-section-label">What you want</div>`;
+    html += `<p class="report-hint">Read from the room you chose to capture — mood, atmosphere, and the keepsake’s story.</p>`;
+    if (wants) {
+      html += `<div class="metaphor-card wants"><strong>${wants.metaphor.name} · framed wish</strong>${wants.metaphor.text}<br><em>Want: ${wants.metaphor.need}</em><br><em>${wants.moodName} · ${wants.atmosphereText}</em></div>`;
+      if (wants.scene) {
+        html += `<div class="metaphor-card wants"><strong>Keepsake · ${wants.scene.title}</strong>${wants.scene.blurb}</div>`;
+      }
+      html += `<div class="metaphor-card wants"><strong>Captured arrangement · ${wants.arrangement.metaphor.name}</strong>${wants.arrangement.metaphor.text}</div>`;
+    } else {
+      html += `<div class="metaphor-card wants"><strong>No capture yet</strong>Take a picture in the room. That framed moment becomes a clue to what you want this place to hold.</div>`;
+    }
+
+    html += `<div class="report-section-label">What your patterns know</div>`;
+    html += `<p class="report-hint">Read from how you played — petting, arranging, offering, waiting — the subconscious undercurrent.</p>`;
+    html += `<div class="metaphor-card subcon"><strong>${profile.metaphor.name} · undercurrent</strong>${profile.metaphor.text}<br><em>Need: ${profile.metaphor.need}</em></div>`;
+    html += `<div class="metaphor-card subcon"><strong>Lived arrangement · ${profile.arrangement.metaphor.name}</strong>${profile.arrangement.metaphor.text}</div>`;
+    return html;
+  }
+
   async function openSummaryReport(useAi = false) {
     document.documentElement.classList.add("ui-scrollable");
     const profile = buildBehaviorProfile();
@@ -3081,10 +3910,11 @@
     if (saved && !llmKeyInput.value) llmKeyInput.value = saved;
 
     const local = localPersonalitySummary(profile);
-    reportBody.innerHTML = `<div class="metaphor-card"><strong>${profile.metaphor.name}</strong>${profile.metaphor.text}<br><em>Need: ${profile.metaphor.need}</em></div>
-<div class="metaphor-card"><strong>Arrangement · ${profile.arrangement.metaphor.name}</strong>${profile.arrangement.metaphor.text}</div>
-<pre style="white-space:pre-wrap;font-family:inherit;margin:0;">${local.replace(/</g, "&lt;")}</pre>`;
-    reportSource.textContent = "Written from your play patterns in this browser.";
+    reportBody.innerHTML = `${renderSummaryCards(profile)}<pre style="white-space:pre-wrap;font-family:inherit;margin:0.35rem 0 0;"></pre>`;
+    reportBody.querySelector("pre").textContent = local;
+    reportSource.textContent = wantsCapture
+      ? "Capture = wants. Play patterns = subconscious undercurrents. Written in this browser only."
+      : "Play patterns shown below. Take a camera keepsake to add what you want into this reflection.";
     updateCameraVisibility();
 
     if (!useAi) return;
@@ -3100,21 +3930,28 @@
     summaryBtn.disabled = true;
     reportSource.textContent = "Asking a free LLM for a deeper reflection…";
 
-    const prompt = `You are a gentle, poetic writer creating a short personality reflection (200-280 words) for someone who played a cozy whimsical browser game with a tiny plushie monster.
+    const wants = profile.wantsCapture;
+    const prompt = `You are a gentle, poetic writer creating a short personality reflection (220-300 words) for someone who played a cozy whimsical browser game with a little cookie companion in a room.
+
+Core frame (must follow):
+- The CAMERA CAPTURE (if present) reflects what the player WANTS — the mood, atmosphere, and arrangement they chose to keep.
+- The PLAY BEHAVIOR across the visit reflects SUBCONSCIOUS PATTERNS — habits of petting, arranging, giving, waiting, retreating.
+- Hold both truths. If they rhyme, say so softly. If they diverge, treat the gap as meaningful, never as failure.
 
 Rules:
 - Speak in second person ("you").
 - Be insightful but kind; never cruel or clinical-pathologizing.
 - Do NOT use blunt labels like "You are controlling" as a diagnosis. Describe patterns and tendencies.
-- Include a whimsical fictional-character metaphor for their inner need (you may use or remix: ${profile.metaphor.name}).
-- Reflect on how they ARRANGED the room (pattern: ${profile.arrangement.label}) and give a short arrangement metaphor (you may use or remix: ${profile.arrangement.metaphor.name}).
-- Connect behaviors to possible inner needs.
-- Mention how the room/monster may have mirrored them.
-- End with one quiet question for self-reflection.
+- Structure roughly as: (1) what the capture suggests they want, (2) what their hands/play suggest they already do, (3) the space between, (4) one quiet question.
+- If no capture exists, say the wants section is still waiting for a photograph, then focus on play patterns.
+- Include whimsical metaphors (you may use or remix: ${profile.metaphor.name}${wants ? `; capture metaphor: ${wants.metaphor.name}` : ""}).
 - Plain paragraphs only, no markdown headings or bullet lists.
 
-Play data:
-${JSON.stringify(profile, null, 2)}`;
+Play / subconscious data:
+${JSON.stringify({ ...profile, wantsCapture: undefined }, null, 2)}
+
+Wants / capture data (may be null):
+${JSON.stringify(wants, null, 2)}`;
 
     try {
       const res = await fetch("https://api.groq.com/openai/v1/chat/completions", {
@@ -3127,7 +3964,7 @@ ${JSON.stringify(profile, null, 2)}`;
           model: "llama-3.1-8b-instant",
           temperature: 0.85,
           messages: [
-            { role: "system", content: "You write brief, warm personality reflections." },
+            { role: "system", content: "You write brief, warm personality reflections that distinguish conscious wants (captures) from subconscious play patterns." },
             { role: "user", content: prompt },
           ],
         }),
@@ -3140,15 +3977,11 @@ ${JSON.stringify(profile, null, 2)}`;
       const data = await res.json();
       const text = data.choices?.[0]?.message?.content?.trim();
       if (!text) throw new Error("Empty response");
-      reportBody.innerHTML = `<div class="metaphor-card"><strong>${profile.metaphor.name}</strong>${profile.metaphor.text}<br><em>Need: ${profile.metaphor.need}</em></div>
-<div class="metaphor-card"><strong>Arrangement · ${profile.arrangement.metaphor.name}</strong>${profile.arrangement.metaphor.text}</div>
-<pre style="white-space:pre-wrap;font-family:inherit;margin:0;"></pre>`;
+      reportBody.innerHTML = `${renderSummaryCards(profile)}<pre style="white-space:pre-wrap;font-family:inherit;margin:0.35rem 0 0;"></pre>`;
       reportBody.querySelector("pre").textContent = text;
-      reportSource.textContent = "AI reflection via Groq (free-tier key). Kept local to this browser.";
+      reportSource.textContent = "AI reflection via Groq — wants from capture, patterns from play. Kept local to this browser.";
     } catch (err) {
-      reportBody.innerHTML = `<div class="metaphor-card"><strong>${profile.metaphor.name}</strong>${profile.metaphor.text}<br><em>Need: ${profile.metaphor.need}</em></div>
-<div class="metaphor-card"><strong>Arrangement · ${profile.arrangement.metaphor.name}</strong>${profile.arrangement.metaphor.text}</div>
-<pre style="white-space:pre-wrap;font-family:inherit;margin:0;"></pre>`;
+      reportBody.innerHTML = `${renderSummaryCards(profile)}<pre style="white-space:pre-wrap;font-family:inherit;margin:0.35rem 0 0;"></pre>`;
       reportBody.querySelector("pre").textContent = local;
       reportSource.textContent = `AI unavailable (${String(err.message || err).slice(0, 80)}). Showing the local reflection instead.`;
     } finally {
@@ -3202,7 +4035,26 @@ ${JSON.stringify(profile, null, 2)}`;
     state.unlockedJournal = new Set();
     state.unreadJournal = new Set();
     state.interactive = false;
+    state.discoveries = new Set();
+    state.rewardMilestones = new Set();
+    state.unlockedDecor = new Set();
+    state.mysteryCooldownUntil = 0;
+    state.onboardingDone = false;
+    state.calm = 18;
+    state.calmMethods = { softPet: 0, gift: 0, patience: 0, order: 0, space: 0 };
+    state.petPace = [];
+    state.lastPatienceAt = 0;
+    state.lastSpaceCalmAt = 0;
+    state.mischiefCount = 0;
+    wantsCapture = null;
+    lastPhotoScene = null;
+    lastPhotoProfile = null;
+    photoMode = "room";
 
+    room.querySelectorAll(".obj[data-reward], .secret-crumb").forEach((el) => el.remove());
+    if (calmHud) calmHud.classList.remove("visible", "settled", "restless");
+    if (calmFill) calmFill.style.width = "18%";
+    if (calmLabelEl) calmLabelEl.textContent = "restless";
     objects = getObjects();
     objects.forEach((obj) => {
       obj.classList.remove("gifted", "hint-shimmer", "dragging");
@@ -3214,12 +4066,13 @@ ${JSON.stringify(profile, null, 2)}`;
     monster.style.transform = "rotate(8deg)";
     setTimeout(() => { monster.style.transform = ""; }, 4000);
 
-    room.classList.remove("room-ordered", "room-lived-in", "has-nest", "has-memory", "atm-soft", "atm-ordered", "atm-wonder", "atm-tender");
+    room.classList.remove("room-ordered", "room-lived-in", "has-nest", "has-memory", "atm-soft", "atm-ordered", "atm-wonder", "atm-tender", "star-twinkle");
     Object.values(traces).forEach((el) => el && el.classList.remove("show"));
-    cameraBtn.classList.remove("visible");
+    cameraBtn.classList.remove("visible", "pulse-invite");
     journalBtn.classList.remove("has-new");
     roomTitle.classList.remove("visible");
     floatNote.classList.remove("show");
+    if (dust) dust.style.opacity = "";
     stage.style.background = "";
     ["--wall-top","--wall-bot","--floor","--floor-board","--sky-top","--sky-bot","--light-wash","--mood-tint","--corner-glow","--veil-color","--veil-opacity","--inner-glow","--atm-opacity","--sat","--bright","--contrast","--hue","--lamp-x","--lamp-y"].forEach((p) => room.style.removeProperty(p));
     document.querySelectorAll(".curtain").forEach((el) => { el.style.width = ""; el.style.opacity = ""; });
@@ -3235,6 +4088,7 @@ ${JSON.stringify(profile, null, 2)}`;
   function updateCameraVisibility() {
     if (state.interactive || journeyDepth() >= 8 || state.totalActions >= 3) {
       cameraBtn.classList.add("visible");
+      updateCalmUI();
     }
   }
 
@@ -3535,13 +4389,171 @@ ${JSON.stringify(profile, null, 2)}`;
     return scene;
   }
 
+  function renderRoomKeepsakeToCanvas(profile, scene) {
+    const w = photoCanvas.width;
+    const h = photoCanvas.height;
+    const ctx = photoCanvas.getContext("2d");
+    const cs = getComputedStyle(room);
+    const wallTop = (cs.getPropertyValue("--wall-top") || "#c8ddf0").trim();
+    const wallBot = (cs.getPropertyValue("--wall-bot") || "#b5d0e8").trim();
+    const floor = (cs.getPropertyValue("--floor") || "#c4a484").trim();
+    const floorBoard = (cs.getPropertyValue("--floor-board") || "#b8956f").trim();
+    const skyTop = (cs.getPropertyValue("--sky-top") || "#b8d4e8").trim();
+    const skyBot = (cs.getPropertyValue("--sky-bot") || "#f2e2c4").trim();
+    const mood = profile.monsterState || state.monsterState || "idle";
+
+    const wall = ctx.createLinearGradient(0, 0, 0, h * 0.58);
+    wall.addColorStop(0, wallTop);
+    wall.addColorStop(1, wallBot);
+    ctx.fillStyle = wall;
+    ctx.fillRect(0, 0, w, h * 0.58);
+
+    const fl = ctx.createLinearGradient(0, h * 0.58, 0, h);
+    fl.addColorStop(0, floor);
+    fl.addColorStop(1, floorBoard);
+    ctx.fillStyle = fl;
+    ctx.fillRect(0, h * 0.58, w, h * 0.42);
+
+    // window
+    const wx = w * 0.36, wy = h * 0.08, ww = w * 0.28, wh = h * 0.28;
+    const sky = ctx.createLinearGradient(0, wy, 0, wy + wh);
+    sky.addColorStop(0, skyTop);
+    sky.addColorStop(1, skyBot);
+    ctx.fillStyle = sky;
+    ctx.fillRect(wx, wy, ww, wh);
+    ctx.strokeStyle = "rgba(90,60,40,0.28)";
+    ctx.lineWidth = 3;
+    ctx.strokeRect(wx, wy, ww, wh);
+    ctx.beginPath();
+    ctx.moveTo(wx + ww / 2, wy);
+    ctx.lineTo(wx + ww / 2, wy + wh);
+    ctx.moveTo(wx, wy + wh / 2);
+    ctx.lineTo(wx + ww, wy + wh / 2);
+    ctx.stroke();
+
+    // simple furniture silhouettes
+    ctx.fillStyle = "rgba(180,140,110,0.55)";
+    ctx.fillRect(w * 0.12, h * 0.48, w * 0.22, h * 0.12);
+    ctx.fillStyle = "rgba(160,120,95,0.5)";
+    ctx.fillRect(w * 0.62, h * 0.52, w * 0.18, h * 0.08);
+    ctx.fillStyle = "rgba(200,150,120,0.35)";
+    ctx.beginPath();
+    ctx.ellipse(w * 0.5, h * 0.78, w * 0.18, h * 0.06, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.font = `${Math.round(h * 0.075)}px serif`;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    objects.forEach((obj) => {
+      const p = getPos(obj);
+      ctx.globalAlpha = 0.95;
+      ctx.fillText(obj.textContent.trim(), (p.left / 100) * w, (p.top / 100) * h);
+    });
+    ctx.globalAlpha = 1;
+
+    const m = getPos(monster);
+    drawPlushPortrait(ctx, (m.left / 100) * w + 10, (m.top / 100) * h, Math.min(w, h) / 210, mood);
+
+    const title = scene?.title || "Ideal room keepsake";
+    ctx.fillStyle = "rgba(40,28,22,0.72)";
+    ctx.beginPath();
+    if (ctx.roundRect) ctx.roundRect(w / 2 - 240, h - 52, 480, 34, 17);
+    else ctx.rect(w / 2 - 240, h - 52, 480, 34);
+    ctx.fill();
+    ctx.fillStyle = "#f7ebe3";
+    ctx.font = "18px Georgia, serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "alphabetic";
+    ctx.fillText(title, w / 2, h - 30);
+    return scene;
+  }
+
+  function fitRoomShot(shot, frame, rw, rh) {
+    const fw = frame.clientWidth || photoPortrait?.clientWidth || 1;
+    const fh = frame.clientHeight || photoPortrait?.clientHeight || 1;
+    const width = rw || shot.offsetWidth || room.clientWidth;
+    const height = rh || shot.offsetHeight || room.clientHeight;
+    if (!fw || !fh || !width || !height) return;
+    const scale = Math.min(fw / width, fh / height);
+    const left = (fw - width * scale) / 2;
+    const top = (fh - height * scale) / 2;
+    shot.style.width = `${width}px`;
+    shot.style.height = `${height}px`;
+    shot.style.transformOrigin = "top left";
+    shot.style.transform = `translate(${left}px, ${top}px) scale(${scale})`;
+  }
+
+  function captureRoomPhoto(profile) {
+    const scene = choosePersonalityScene(profile);
+    photoMode = "room";
+    if (photoPortrait) {
+      photoPortrait.classList.add("mode-room");
+      photoPortrait.classList.remove("mode-cookie");
+      photoPortrait.innerHTML = "";
+
+      const rw = room.clientWidth;
+      const rh = room.clientHeight;
+      const frame = document.createElement("div");
+      frame.className = "room-capture-frame";
+
+      const shot = room.cloneNode(true);
+      shot.removeAttribute("id");
+      shot.className = `${room.className} room-shot`.trim();
+      shot.style.cssText = room.style.cssText;
+      shot.style.width = `${rw}px`;
+      shot.style.height = `${rh}px`;
+      shot.style.position = "absolute";
+      shot.style.left = "0";
+      shot.style.top = "0";
+      shot.style.margin = "0";
+      shot.style.transformOrigin = "top left";
+      shot.style.pointerEvents = "none";
+      shot.querySelectorAll("#overlay, #float-note, #hint-text, #mirror-text, #room-title, .secret-crumb, #door").forEach((el) => el.remove());
+
+      // Keep cookie at its live room spot (clone loses #monster id, so class + inline pos matter)
+      const monClone = shot.querySelector("#monster") || shot.querySelector(".monster");
+      if (monClone) {
+        monClone.classList.add("monster");
+        const mp = getPos(monster);
+        monClone.style.position = "absolute";
+        monClone.style.left = `${mp.left}%`;
+        monClone.style.top = `${mp.top}%`;
+        monClone.style.width = "72px";
+        monClone.style.height = "78px";
+        monClone.style.zIndex = "10";
+        monClone.style.transform = "";
+      }
+
+      shot.querySelectorAll("[id]").forEach((el) => el.removeAttribute("id"));
+      frame.appendChild(shot);
+
+      const pill = document.createElement("div");
+      pill.className = "room-caption-pill";
+      pill.textContent = scene.title;
+      photoPortrait.appendChild(frame);
+      photoPortrait.appendChild(pill);
+
+      const fit = () => fitRoomShot(shot, frame, rw, rh);
+      requestAnimationFrame(() => {
+        fit();
+        requestAnimationFrame(fit);
+      });
+      setTimeout(fit, 50);
+      setTimeout(fit, 200);
+    }
+    renderRoomKeepsakeToCanvas(profile, scene);
+    return scene;
+  }
+
   function captureMonsterCloseup(profile) {
     const scene = choosePersonalityScene(profile);
     const mood = profile.monsterState || state.monsterState || "idle";
     const m = getPos(monster);
+    photoMode = "cookie";
 
-    // Visible live zoom: clone the real monster (not a tiny room screenshot)
     if (photoPortrait) {
+      photoPortrait.classList.remove("mode-room");
+      photoPortrait.classList.add("mode-cookie");
       photoPortrait.innerHTML = "";
       const stageEl = document.createElement("div");
       stageEl.className = "portrait-stage";
@@ -3568,15 +4580,8 @@ ${JSON.stringify(profile, null, 2)}`;
       });
 
       const clone = monster.cloneNode(true);
-      clone.id = "portrait-monster-clone";
-      clone.className = `portrait-monster ${mood}`;
-      clone.style.left = "";
-      clone.style.top = "";
-      clone.style.right = "";
-      clone.style.bottom = "";
+      clone.removeAttribute("id");
       clone.removeAttribute("style");
-      clone.classList.add("portrait-monster");
-      // preserve mood class
       clone.className = `portrait-monster ${mood}`;
       stageEl.appendChild(clone);
 
@@ -3584,11 +4589,9 @@ ${JSON.stringify(profile, null, 2)}`;
       title.className = "portrait-title";
       title.textContent = scene.title;
       stageEl.appendChild(title);
-
       photoPortrait.appendChild(stageEl);
     }
 
-    // Keep canvas in sync for Save
     renderMonsterPortraitFallback(profile);
     return scene;
   }
@@ -3648,17 +4651,41 @@ ${JSON.stringify(profile, null, 2)}`;
     return !!getImgKey();
   }
 
-  function updatePhotoUnlockUI() {
+  function updatePhotoModeUI() {
     const ready = hasImgKey();
-    if (photoUnlock) photoUnlock.hidden = true; // visitors never need a key for close-ups
-    if (photoAi) {
-      photoAi.hidden = !ready;
-      photoAi.disabled = !ready;
+    if (photoUnlock) photoUnlock.hidden = true;
+    if (photoMode === "room") {
+      if (photoZoom) {
+        photoZoom.hidden = false;
+        photoZoom.textContent = "Zoom into cookie";
+        photoZoom.classList.add("primary");
+      }
+      if (photoRegen) {
+        photoRegen.textContent = "Retake room";
+        photoRegen.classList.remove("primary");
+        photoRegen.title = "Capture a fresh picture of the whole room";
+      }
+      if (photoAi) photoAi.hidden = true;
+    } else {
+      if (photoZoom) {
+        photoZoom.hidden = false;
+        photoZoom.textContent = "Back to whole room";
+        photoZoom.classList.remove("primary");
+      }
+      if (photoRegen) {
+        photoRegen.textContent = "Retake cookie";
+        photoRegen.classList.add("primary");
+        photoRegen.title = "Capture a fresh zoomed cookie portrait";
+      }
+      if (photoAi) {
+        photoAi.hidden = !ready;
+        photoAi.disabled = !ready;
+      }
     }
-    if (photoRegen) {
-      photoRegen.disabled = false;
-      photoRegen.title = "Capture a fresh zoomed portrait of your monster";
-    }
+  }
+
+  function updatePhotoUnlockUI() {
+    updatePhotoModeUI();
   }
 
   async function generateFeltImageAI(profile, scene) {
@@ -3705,55 +4732,121 @@ ${JSON.stringify(profile, null, 2)}`;
   }
 
   async function openPhoto() {
+    if (!isSettledForPhoto()) {
+      const tip = pick([
+        "Too restless for a still keepsake. Try soft pets — not a flurry of them.",
+        "Temper too high. A gift, or quiet waiting, may coax it calm.",
+        "It will not pose while mischievous. Gentle tidying or giving it space can help.",
+        "Soothe first. Forcing and chasing usually wakes the temper.",
+      ]);
+      showFloatNote(tip, 6200);
+      showFleetingHint("Not settled yet.");
+      updateCalmUI();
+      return false;
+    }
+
     const profile = buildBehaviorProfile();
     profile.monsterState = state.monsterState;
     lastPhotoProfile = profile;
     cameraBtn.disabled = true;
-    updatePhotoUnlockUI();
+    photoMode = "room";
 
     try {
-      const scene = captureMonsterCloseup(profile);
+      const scene = captureRoomPhoto(profile);
       lastPhotoScene = scene;
-      photoCaption.textContent = scene.title;
-      photoStatus.textContent = `${scene.blurb} Zoomed portrait of your monster in the room.`;
+      recordWantsCapture(profile, scene);
+      photoCaption.textContent = "Ideal room keepsake";
+      photoStatus.textContent = `${scene.blurb} Settled wish saved. Zoom in anytime for your cookie character.`;
     } catch (err) {
-      photoCaption.textContent = "Close-up keepsake";
+      photoCaption.textContent = "Room keepsake";
       photoStatus.textContent = "Could not make the keepsake — try again.";
     }
 
     photoPanel.hidden = false;
     requestAnimationFrame(() => photoPanel.classList.add("open"));
     cameraBtn.disabled = false;
-    updatePhotoUnlockUI();
+    updatePhotoModeUI();
+    return true;
+  }
+
+  function showCookieZoom() {
+    if (!lastPhotoProfile) {
+      openPhoto().then((ok) => { if (ok) showCookieZoom(); });
+      return;
+    }
+    const profile = buildBehaviorProfile();
+    profile.monsterState = state.monsterState;
+    lastPhotoProfile = profile;
+    const scene = captureMonsterCloseup(profile);
+    lastPhotoScene = scene;
+    photoCaption.textContent = "Cookie character close-up";
+    photoStatus.textContent = `${scene.blurb} Your creature portrait — save it, or return to the whole room.`;
+    updatePhotoModeUI();
+  }
+
+  function showRoomAgain() {
+    if (!lastPhotoProfile) {
+      openPhoto();
+      return;
+    }
+    if (!isSettledForPhoto()) {
+      photoStatus.textContent = "Temper rose again — soothe it before retaking the whole room.";
+      showFleetingHint("Not settled.");
+      return;
+    }
+    const profile = buildBehaviorProfile();
+    profile.monsterState = state.monsterState;
+    lastPhotoProfile = profile;
+    const scene = captureRoomPhoto(profile);
+    lastPhotoScene = scene;
+    photoCaption.textContent = "Ideal room keepsake";
+    photoStatus.textContent = `${scene.blurb} Whole-room wish. Zoom into your cookie when you like.`;
+    updatePhotoModeUI();
+  }
+
+  function togglePhotoZoom() {
+    if (photoMode === "room") showCookieZoom();
+    else showRoomAgain();
   }
 
   async function regenerateFeltPhoto() {
-    if (!lastPhotoProfile) {
-      await openPhoto();
-      return;
-    }
     cameraBtn.disabled = true;
     if (photoRegen) photoRegen.disabled = true;
-    photoStatus.textContent = "Retaking a zoomed portrait…";
     try {
-      const profile = lastPhotoProfile;
-      profile.monsterState = state.monsterState;
-      const scene = captureMonsterCloseup(profile);
-      lastPhotoScene = scene;
-      photoCaption.textContent = scene.title;
-      photoStatus.textContent = `${scene.blurb} Zoomed portrait of your monster in the room.`;
+      if (photoMode === "cookie") {
+        photoStatus.textContent = "Retaking cookie portrait…";
+        showCookieZoom();
+      } else {
+        if (!isSettledForPhoto()) {
+          photoStatus.textContent = "Too restless to retake the room — soothe it first.";
+          return;
+        }
+        photoStatus.textContent = "Retaking whole-room picture…";
+        const profile = buildBehaviorProfile();
+        profile.monsterState = state.monsterState;
+        lastPhotoProfile = profile;
+        const scene = captureRoomPhoto(profile);
+        lastPhotoScene = scene;
+        recordWantsCapture(profile, scene);
+        photoCaption.textContent = "Ideal room keepsake";
+        photoStatus.textContent = `${scene.blurb} Fresh settled frame saved as what you want right now.`;
+      }
     } catch (err) {
-      photoStatus.textContent = "Could not retake the close-up — try again.";
+      photoStatus.textContent = "Could not retake — try again.";
     } finally {
       cameraBtn.disabled = false;
-      updatePhotoUnlockUI();
+      if (photoRegen) photoRegen.disabled = false;
+      updatePhotoModeUI();
     }
   }
 
   async function makeRealisticFeltPhoto() {
+    if (photoMode !== "cookie") {
+      showCookieZoom();
+    }
     if (!lastPhotoProfile) {
       await openPhoto();
-      return;
+      showCookieZoom();
     }
     if (!hasImgKey()) {
       photoStatus.textContent = "Realistic felt photos aren’t set up on this site yet.";
@@ -3771,10 +4864,10 @@ ${JSON.stringify(profile, null, 2)}`;
       await generateFeltImageAI(profile, scene);
       photoStatus.textContent = `${scene.blurb} (realistic felt photograph)`;
     } catch (err) {
-      photoStatus.textContent = "Workshop unavailable — keeping your zoomed portrait.";
+      photoStatus.textContent = "Workshop unavailable — keeping your cookie portrait.";
     } finally {
       cameraBtn.disabled = false;
-      updatePhotoUnlockUI();
+      updatePhotoModeUI();
     }
   }
 
@@ -3785,7 +4878,7 @@ ${JSON.stringify(profile, null, 2)}`;
 
   function downloadPhoto() {
     const a = document.createElement("a");
-    a.download = "little-monster-closeup.png";
+    a.download = photoMode === "cookie" ? "little-monster-cookie.png" : "little-monster-room.png";
     a.href = photoCanvas.toDataURL("image/png");
     a.click();
   }
@@ -3813,7 +4906,10 @@ ${JSON.stringify(profile, null, 2)}`;
 
     if (idle >= 22 && !state.nudgeFired[3]) {
       state.nudgeFired[3] = true;
-      showFleetingHint("It notices you.");
+      if (!wantsCapture) {
+        if (isSettledForPhoto()) showFleetingHint("Settled — take a picture.");
+        else showFleetingHint("Soothe it before the camera.");
+      } else showFleetingHint("It notices you.");
       bumpTrait("curiosity", 1);
     }
 
@@ -3821,12 +4917,25 @@ ${JSON.stringify(profile, null, 2)}`;
       state.nudgeFired[4] = true;
       const obj = pick(objects);
       const m = getPos(monster);
-      setMonsterState("exploring");
-      setPos(obj, m.left + rand(-6, 6), m.top + rand(4, 10));
+      if (state.calm < 55) {
+        setMonsterState("exploring");
+        setPos(obj, m.left + rand(-6, 6), m.top + rand(4, 10));
+        adjustCalm(-2);
+      }
       bumpTrait("avoidance", 1);
       bumpTrait("curiosity", 1);
       monster.classList.remove("hint-pulse");
       objects.forEach((o) => o.classList.remove("hint-shimmer"));
+      if (!wantsCapture) {
+        cameraBtn.classList.add("visible");
+        updateCalmUI();
+        showFloatNote(
+          isSettledForPhoto()
+            ? "Temper is soft enough — photograph the room you wish were true."
+            : "Still restless. Soft pets, gifts, waiting, gentle tidying, or space may settle it.",
+          5200
+        );
+      }
       updateAtmosphere();
       updateTraces();
       updateJournal();
@@ -3835,10 +4944,121 @@ ${JSON.stringify(profile, null, 2)}`;
 
   let drag = null;
 
+  function endDrag(e) {
+    if (!drag) return;
+    if (e && e.pointerId != null && drag.pointerId != null && e.pointerId !== drag.pointerId) return;
+
+    const active = drag;
+    drag = null; // clear first so a thrown reward never leaves us stuck
+
+    const { el, kind, moved, startedAt, pointerId } = active;
+    try {
+      if (pointerId != null && el?.hasPointerCapture?.(pointerId)) {
+        el.releasePointerCapture(pointerId);
+      }
+    } catch (_) { /* already released */ }
+
+    el?.classList.remove("dragging");
+
+    try {
+      if (kind === "monster") {
+        if (!moved && now() - startedAt < 400) {
+          state.petStreak += 1;
+          state.pets += 1;
+          bumpTrait("gentleness", 2);
+          const m = getPos(monster);
+          spawnFx(m.left + 4, m.top, "heart");
+          if (state.pets % 3 === 0) flashRoom("warm");
+
+          const tPet = now();
+          state.petPace = (state.petPace || []).filter((ts) => tPet - ts < 2200);
+          state.petPace.push(tPet);
+          if (state.petPace.length >= 4) {
+            adjustCalm(-10);
+            bumpTrait("control", 1);
+            setMonsterState("resistant");
+            showFleetingHint("Too many pets — overstimulated.");
+            state.petStreak = 0;
+          } else {
+            adjustCalm(8, "softPet");
+          }
+
+          recordAction("pet");
+
+          if (state.petStreak >= 4 && Math.random() < 0.55) {
+            setMonsterState("shy");
+            setPos(monster, m.left + rand(-12, -6), m.top + rand(-4, 4));
+            spawnFx(m.left, m.top, "ripple");
+            state.petStreak = 0;
+            adjustCalm(-3);
+          } else if (state.calm >= 40) {
+            setMonsterState("happy");
+            setTimeout(() => {
+              if (state.monsterState === "happy" && state.calm < 70) chooseStateFromTraits();
+            }, 900);
+          }
+        } else if (moved) {
+          state.drags += 1;
+          bumpTrait("control", 2);
+          const m = getPos(monster);
+          spawnFx(m.left + 3, m.top + 2, "ripple");
+          if (state.drags % 4 === 0) flashRoom("cool");
+          adjustCalm(-7);
+          recordAction("dragMonster");
+
+          if (traits.control > 18 || state.calm < 50) {
+            setMonsterState("resistant");
+            setPos(monster, m.left + rand(-14, 14), m.top + rand(-8, 8));
+            showFleetingHint("It does not like being hauled.");
+          } else if (traits.gentleness > traits.control) {
+            setMonsterState("curious");
+          }
+        }
+      }
+
+      if (kind === "object" && moved) {
+        state.drags += 1;
+        bumpTrait("control", 1);
+        const p = getPos(el);
+        spawnFx(p.left + 2, p.top, "spark");
+
+        const nearSlot = ORDERED_SLOTS.some((s) => Math.hypot(p.left - s.left, p.top - s.top) < 7);
+        if (nearSlot) {
+          state.organizeCount += 1;
+          if (state.organizeCount % 2 === 0) flashRoom("cool");
+          adjustCalm(4, "order");
+        } else {
+          adjustCalm(1.2, "order");
+        }
+
+        recordAction("dragObject");
+        tryGive(el);
+        updateRoomMood();
+
+        if (state.organizeCount >= 3 && alignmentScore() >= 2 && Math.random() < 0.4) {
+          setTimeout(() => {
+            const victim = pick(objects);
+            const vp = getPos(victim);
+            setPos(victim, vp.left + rand(-12, 12), vp.top + rand(-8, 10));
+            setMonsterState("exploring");
+            spawnFx(vp.left, vp.top, "spark");
+            updateRoomMood();
+          }, 1200);
+        }
+      }
+    } catch (err) {
+      console.warn("drag end handler", err);
+    }
+  }
+
   function onPointerDown(e, el, kind) {
     if (!state.interactive || state.journalOpen || !leavePanel.hidden || !photoPanel.hidden) return;
+    if (drag) endDrag(e);
     e.preventDefault();
-    el.setPointerCapture?.(e.pointerId);
+    e.stopPropagation();
+    try {
+      el.setPointerCapture?.(e.pointerId);
+    } catch (_) { /* ignore */ }
     const pct = clientToPct(e.clientX, e.clientY);
     const pos = getPos(el);
     drag = {
@@ -3862,8 +5082,8 @@ ${JSON.stringify(profile, null, 2)}`;
       y: clamp((e.clientY - r.top) / r.height, 0, 1),
     };
 
-    if (!drag || e.pointerId !== drag.pointerId) {
-      if (state.interactive && (state.monsterState === "curious" || state.monsterState === "happy")) {
+    if (!drag || (e.pointerId != null && e.pointerId !== drag.pointerId)) {
+      if (!drag && state.interactive && (state.monsterState === "curious" || state.monsterState === "happy")) {
         facePointer();
       }
       return;
@@ -3900,6 +5120,7 @@ ${JSON.stringify(profile, null, 2)}`;
       spawnFx(m.left + 3, m.top, "heart");
       spawnFx(m.left + 8, m.top + 2, "spark");
       flashRoom("warm");
+      adjustCalm(11, "gift");
       recordAction("give");
       return true;
     }
@@ -3908,6 +5129,7 @@ ${JSON.stringify(profile, null, 2)}`;
     setPos(obj, o.left + rand(-10, 10), o.top + rand(-8, 8));
     spawnFx(o.left + 2, o.top, "push");
     bumpTrait("control", 0.5);
+    adjustCalm(-4);
     recordAction("giveReject");
     setTimeout(() => {
       if (state.monsterState === "resistant") setMonsterState("shy");
@@ -3939,88 +5161,21 @@ ${JSON.stringify(profile, null, 2)}`;
     updateJournal();
   }
 
-  function onPointerUp(e) {
-    if (!drag || e.pointerId !== drag.pointerId) return;
-    const { el, kind, moved, startedAt } = drag;
-    el.classList.remove("dragging");
-
-    if (kind === "monster") {
-      if (!moved && now() - startedAt < 400) {
-        state.petStreak += 1;
-        state.pets += 1;
-        bumpTrait("gentleness", 2);
-        const m = getPos(monster);
-        spawnFx(m.left + 4, m.top, "heart");
-        if (state.pets % 3 === 0) flashRoom("warm");
-        recordAction("pet");
-
-        if (state.petStreak >= 4 && Math.random() < 0.55) {
-          setMonsterState("shy");
-          setPos(monster, m.left + rand(-12, -6), m.top + rand(-4, 4));
-          spawnFx(m.left, m.top, "ripple");
-          state.petStreak = 0;
-        } else {
-          setMonsterState("happy");
-          setTimeout(() => {
-            if (state.monsterState === "happy") chooseStateFromTraits();
-          }, 900);
-        }
-      } else if (moved) {
-        state.drags += 1;
-        bumpTrait("control", 2);
-        const m = getPos(monster);
-        spawnFx(m.left + 3, m.top + 2, "ripple");
-        if (state.drags % 4 === 0) flashRoom("cool");
-        recordAction("dragMonster");
-
-        if (traits.control > 25 && Math.random() < 0.35 + traits.control * 0.004) {
-          setMonsterState("resistant");
-          setPos(monster, m.left + rand(-14, 14), m.top + rand(-8, 8));
-        } else if (traits.gentleness > traits.control) {
-          setMonsterState("curious");
-        }
-      }
-    }
-
-    if (kind === "object" && moved) {
-      state.drags += 1;
-      bumpTrait("control", 1);
-      const p = getPos(el);
-      spawnFx(p.left + 2, p.top, "spark");
-
-      const nearSlot = ORDERED_SLOTS.some((s) => Math.hypot(p.left - s.left, p.top - s.top) < 7);
-      if (nearSlot) {
-        state.organizeCount += 1;
-        if (state.organizeCount % 2 === 0) flashRoom("cool");
-      }
-
-      recordAction("dragObject");
-      tryGive(el);
-      updateRoomMood();
-
-      if (state.organizeCount >= 3 && alignmentScore() >= 2 && Math.random() < 0.4) {
-        setTimeout(() => {
-          const victim = pick(objects);
-          const vp = getPos(victim);
-          setPos(victim, vp.left + rand(-12, 12), vp.top + rand(-8, 10));
-          setMonsterState("exploring");
-          spawnFx(vp.left, vp.top, "spark");
-          updateRoomMood();
-        }, 1200);
-      }
-    }
-
-    drag = null;
-  }
-
   monster.addEventListener("pointerdown", (e) => onPointerDown(e, monster, "monster"));
   room.addEventListener("pointerdown", (e) => {
     const obj = e.target.closest(".obj");
     if (obj) onPointerDown(e, obj, "object");
   });
+  const onLostCapture = (e) => {
+    if (drag && e.pointerId === drag.pointerId) endDrag(e);
+  };
+  monster.addEventListener("lostpointercapture", onLostCapture);
+  room.addEventListener("lostpointercapture", onLostCapture);
   window.addEventListener("pointermove", onPointerMove);
-  window.addEventListener("pointerup", onPointerUp);
-  window.addEventListener("pointercancel", onPointerUp);
+  window.addEventListener("pointerup", endDrag);
+  window.addEventListener("pointercancel", endDrag);
+  document.addEventListener("pointerup", endDrag);
+  document.addEventListener("pointercancel", endDrag);
 
   room.addEventListener("pointermove", () => {
     if (!state.interactive) return;
@@ -4035,37 +5190,61 @@ ${JSON.stringify(profile, null, 2)}`;
 
   function chooseStateFromTraits() {
     const noise = () => rand(0, 8);
+    const calm = state.calm;
     const weights = {
-      idle: 12 + noise(),
-      curious: 6 + traits.curiosity * 0.35 + noise(),
-      happy: 4 + traits.gentleness * 0.4 + noise(),
-      shy: 3 + traits.control * 0.2 + traits.avoidance * 0.15 + noise(),
-      resistant: 2 + traits.control * 0.45 + noise(),
-      sleepy: 5 + (traits.avoidance > 15 ? 4 : 0) + noise(),
-      exploring: 3 + traits.curiosity * 0.4 + noise(),
+      idle: 8 + noise(),
+      curious: 8 + traits.curiosity * 0.3 + noise(),
+      happy: 3 + traits.gentleness * 0.35 + noise(),
+      shy: 4 + traits.control * 0.15 + traits.avoidance * 0.2 + noise(),
+      resistant: 6 + traits.control * 0.35 + noise(),
+      sleepy: 3 + (traits.avoidance > 15 ? 3 : 0) + noise(),
+      exploring: 10 + traits.curiosity * 0.35 + noise(),
     };
 
-    const idleSec = (now() - state.lastInteractAt) / 1000;
-    if (idleSec > 12) {
+    // Default temper: restless cookie prefers mischief
+    if (calm < 55) {
+      weights.resistant += 14 + (55 - calm) * 0.35;
+      weights.exploring += 16 + (55 - calm) * 0.4;
       weights.curious += 8;
-      weights.exploring += 5;
+      weights.happy *= 0.25;
+      weights.sleepy *= 0.3;
+      weights.idle *= 0.45;
+    } else if (calm >= 70) {
+      weights.happy += 14;
+      weights.sleepy += 16;
+      weights.idle += 12;
+      weights.resistant *= 0.15;
+      weights.exploring *= 0.2;
+      weights.curious *= 0.55;
+    } else {
+      weights.happy += 6;
+      weights.idle += 5;
+      weights.exploring *= 0.7;
     }
 
-    // Control pressure → monster withdraws / resists; room mood follows via updateAtmosphere
-    if (traits.control > 20) {
-      weights.resistant += traits.control * 0.55;
-      weights.shy += traits.control * 0.35;
-      weights.happy *= 0.45;
+    const idleSec = (now() - state.lastInteractAt) / 1000;
+    if (idleSec > 12 && calm < 60) {
+      weights.curious += 6;
+      weights.exploring += 8;
     }
-    if (traits.gentleness > 22) {
-      weights.happy += traits.gentleness * 0.25;
-      weights.curious += 4;
+    if (idleSec > 8 && calm >= 65) {
+      weights.sleepy += 8;
+      weights.idle += 6;
+    }
+
+    if (traits.control > 20) {
+      weights.resistant += traits.control * 0.4;
+      weights.shy += traits.control * 0.25;
+      weights.happy *= 0.55;
+    }
+    if (traits.gentleness > 18) {
+      weights.happy += traits.gentleness * 0.22;
     }
     if (traits.control > 30 && traits.gentleness < traits.control) {
-      bumpTrait("avoidance", 0.15);
+      bumpTrait("avoidance", 0.12);
     }
 
-    let best = "idle";
+    let best = "exploring";
     let bestW = -1;
     for (const [k, w] of Object.entries(weights)) {
       if (w > bestW) {
@@ -4080,13 +5259,39 @@ ${JSON.stringify(profile, null, 2)}`;
 
   function autonomyTick() {
     if (!state.interactive) return;
+    if (drag) return;
     maybeFreezeNudge();
+    maybeMysteryEvent();
 
     const t = now();
     if (t < state.autonomyCooldownUntil) return;
 
-    if (leaveAloneArmed && t - state.lastInteractAt > 10000) {
-      bumpTrait("avoidance", 1);
+    // Slow temper drift + patience / space soothing paths
+    const idleSec = (t - state.lastInteractAt) / 1000;
+    if (state.calm >= 70) {
+      adjustCalm(-0.35);
+    } else if (state.calm < 40) {
+      adjustCalm(-0.15);
+    }
+
+    if (idleSec >= 7 && idleSec <= 16 && t - state.lastPatienceAt > 9000 && state.totalActions >= 1) {
+      state.lastPatienceAt = t;
+      adjustCalm(5.5, "patience");
+      bumpTrait("avoidance", 0.3);
+      bumpTrait("curiosity", 0.2);
+      if (Math.random() < 0.4) showFleetingHint("Quiet helped.");
+    }
+
+    if (["shy", "resistant"].includes(state.monsterState) && idleSec >= 5 && t - state.lastSpaceCalmAt > 8000) {
+      state.lastSpaceCalmAt = t;
+      adjustCalm(6, "space");
+      bumpTrait("avoidance", 0.6);
+      if (Math.random() < 0.45) showFleetingHint("Not chasing helped.");
+    }
+
+    if (leaveAloneArmed && idleSec > 10) {
+      // keep original leave-alone trait bump, but don't over-punish calm seekers
+      if (state.calm < 50) bumpTrait("avoidance", 1);
       leaveAloneArmed = false;
       updateAtmosphere();
       updateTraces();
@@ -4096,71 +5301,87 @@ ${JSON.stringify(profile, null, 2)}`;
     }
 
     chooseStateFromTraits();
-    const m = getPos(monster);
+    const mpos = getPos(monster);
+    const calm = state.calm;
+
+    // Settled: mostly still — good for photos
+    if (calm >= 70) {
+      if (state.monsterState === "curious" && Math.random() < 0.25) facePointer();
+      if (Math.random() < 0.12) {
+        setPos(monster, mpos.left + rand(-1.2, 1.2), mpos.top + rand(-0.8, 0.8));
+      }
+      updateRoomMood();
+      updateCalmUI();
+      state.autonomyCooldownUntil = t + rand(1400, 2400);
+      return;
+    }
 
     if (state.monsterState === "curious") {
       facePointer();
-      if (traits.gentleness > 20 && Math.random() < 0.4) {
-        moveToward(monster, state.pointer.x * 100 - 3, clamp(state.pointer.y * 100, 45, 80), 1.2);
+      if (Math.random() < 0.45) {
+        moveToward(monster, state.pointer.x * 100 - 3, clamp(state.pointer.y * 100, 45, 80), calm < 40 ? 1.6 : 1.1);
       }
     }
 
     if (state.monsterState === "shy") {
-      const awayX = m.left - (state.pointer.x * 100 - m.left) * 0.15;
-      setPos(monster, awayX, m.top);
+      const awayX = mpos.left - (state.pointer.x * 100 - mpos.left) * 0.18;
+      setPos(monster, awayX, mpos.top);
     }
 
-    if (state.monsterState === "exploring") {
-      if (!state.targetExplore || Math.random() < 0.3) {
+    if (state.monsterState === "exploring" || (calm < 50 && Math.random() < 0.4)) {
+      if (!state.targetExplore || Math.random() < 0.35) {
         state.targetExplore = pick(objects);
       }
       const tp = getPos(state.targetExplore);
-      moveToward(monster, tp.left - 4, tp.top - 2, 1.4);
-      if (distance(getPos(monster), tp) < 10 && Math.random() < 0.35) {
-        setPos(state.targetExplore, tp.left + rand(-5, 5), tp.top + rand(-4, 4));
-        bumpTrait("curiosity", 0.5);
+      moveToward(monster, tp.left - 4, tp.top - 2, calm < 35 ? 1.8 : 1.35);
+      if (distance(getPos(monster), tp) < 10 && Math.random() < (calm < 45 ? 0.55 : 0.3)) {
+        setPos(state.targetExplore, tp.left + rand(-8, 8), tp.top + rand(-6, 6));
         spawnFx(tp.left, tp.top, "spark");
+        state.mischiefCount += 1;
+        bumpTrait("curiosity", 0.4);
+        adjustCalm(-1.2);
       }
     }
 
-    if (state.monsterState === "happy" && traits.gentleness > 30) {
-      moveToward(monster, state.pointer.x * 100 - 3, clamp(state.pointer.y * 100, 50, 82), 0.7);
+    if (state.monsterState === "happy" && traits.gentleness > 24 && calm >= 55) {
+      moveToward(monster, state.pointer.x * 100 - 3, clamp(state.pointer.y * 100, 50, 82), 0.55);
     }
 
-    if (traits.control > 35 && Math.random() < 0.25) {
-      setPos(monster, m.left + rand(-10, 10), m.top + rand(-6, 6));
+    // Temper tantrum: scatter the room
+    if (calm < 48 && Math.random() < 0.32) {
+      const free = objects.filter((o) => !state.attachedGifts.has(o.id));
+      const victim = pick(free.length ? free : objects);
+      if (victim) {
+        const vp = getPos(victim);
+        setPos(victim, clamp(vp.left + rand(-16, 16), 8, 88), clamp(vp.top + rand(-12, 12), 42, 82));
+        spawnFx(vp.left, vp.top, "push");
+        state.mischiefCount += 1;
+      }
+    }
+
+    if (calm < 40 && Math.random() < 0.28) {
+      setPos(monster, rand(18, 78), rand(52, 80));
+      setMonsterState(pick(["resistant", "exploring", "curious"]));
+      adjustCalm(-0.8);
+    }
+
+    if (traits.control > 35 && calm < 60 && Math.random() < 0.22) {
+      setPos(monster, mpos.left + rand(-12, 12), mpos.top + rand(-8, 8));
       setMonsterState("resistant");
+      adjustCalm(-2);
     }
 
-    if (traits.control > 40 && room.classList.contains("room-ordered") && Math.random() < 0.3) {
-      objects.forEach((obj, i) => {
-        if (state.attachedGifts.has(obj.id)) return;
-        const p = getPos(obj);
-        const slot = ORDERED_SLOTS[i];
-        setPos(obj, p.left + (slot.left - p.left) * 0.2, p.top + (slot.top - p.top) * 0.2);
-      });
-    }
-
-    if (traits.avoidance > 20 && Math.random() < 0.35) {
+    if (traits.avoidance > 20 && calm >= 50 && Math.random() < 0.25) {
       const nestX = clamp(state.pointer.x * 100 + rand(-8, 8), 15, 80);
-      moveToward(monster, nestX, 72, 1.1);
+      moveToward(monster, nestX, 72, 1.0);
       nestPile.style.left = `${nestX}%`;
       nestPile.style.top = `78%`;
       room.classList.add("has-nest");
-      objects.forEach((obj) => {
-        if (state.attachedGifts.has(obj.id) || Math.random() < 0.25) {
-          setPos(obj, nestX + rand(-8, 10), 76 + rand(-3, 5));
-        }
-      });
-    }
-
-    if (Math.random() < 0.08) {
-      setPos(monster, rand(20, 75), rand(55, 80));
-      setMonsterState(pick(["curious", "exploring", "idle"]));
     }
 
     updateRoomMood();
-    state.autonomyCooldownUntil = t + rand(1200, 2200);
+    updateCalmUI();
+    state.autonomyCooldownUntil = t + rand(1100, 2000);
   }
 
   setPos(monster, 61, 64);
@@ -4187,6 +5408,12 @@ ${JSON.stringify(profile, null, 2)}`;
     photoRegen.addEventListener("click", (e) => {
       e.stopPropagation();
       regenerateFeltPhoto();
+    });
+  }
+  if (photoZoom) {
+    photoZoom.addEventListener("click", (e) => {
+      e.stopPropagation();
+      togglePhotoZoom();
     });
   }
   if (photoAi) {
