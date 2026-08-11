@@ -4,6 +4,21 @@ An original cozy browser mini-game — a gentle self-discovery journey in a past
 
 **Created by [pztcookie](https://github.com/pztcookie).** This game is an original work.
 
+## Play online
+
+**Share this link** (after GitHub Pages is turned on — see below):
+
+**https://pztcookie.github.io/little-monster-room/**
+
+Anyone with that URL can open it in a browser and play — no install.
+
+### Turn on GitHub Pages (once)
+
+1. Open [Pages settings](https://github.com/pztcookie/little-monster-room/settings/pages)
+2. Under **Build and deployment** → **Source**, choose **Deploy from a branch**
+3. Branch: **main** / folder: **/ (root)** → **Save**
+4. Wait about a minute, then open the play link above
+
 ## What it is
 
 You share a quiet room with a chocolate-chip cookie creature that has a **temper**. It fidgets, scatters objects, and will not hold still for a keepsake until you coax it calm.
